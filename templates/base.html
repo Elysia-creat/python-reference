@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="可搜索的 Python 基础速查：函数、语法、数据结构与常用代码示例。">
+  <title>{% block title %}PyRef · Python 基础速查{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="PyRef 首页">
+        <span class="brand-mark" aria-hidden="true">Py</span>
+        <span class="brand-name">
+          PyRef
+          <span class="brand-sub">Python 基础速查</span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="主导航">
+        <a href="{{ url_for('index') }}">全部条目</a>
+        <a href="{{ url_for('index') }}#browse">分类</a>
+        <a href="{{ url_for('random_entry') }}">随便看看</a>
+        <span class="key-hint"><kbd>/</kbd> 搜索</span>
+      </nav>
+    </div>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><span class="footer-brand">PyRef</span> · 为 Python 学习者整理</p>
+      <p>{{ total_entries }} 条速查 · Python 3.10+ · Flask + Pygments</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

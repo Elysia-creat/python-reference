@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="可搜索的 Python 基础速查：函数、语法、数据结构与常用代码示例。">
+  <title>继承 · PyRef</title>
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body data-home="../index.html">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" aria-label="PyRef 首页">
+        <span class="brand-mark" aria-hidden="true">Py</span>
+        <span class="brand-name">
+          PyRef
+          <span class="brand-sub">Python 基础速查</span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="主导航">
+        <a href="../index.html">全部条目</a>
+        <a href="../index.html#browse">分类</a>
+        <a href="../random.html">随便看看</a>
+        <span class="key-hint"><kbd>/</kbd> 搜索</span>
+      </nav>
+    </div>
+  </header>
+
+  
+  <main class="detail-page" id="main">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../index.html">速查</a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html?category=%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1">面向对象</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">继承</span>
+    </nav>
+
+    <article class="detail-card">
+      <header class="detail-head">
+        <div class="detail-badges">
+          <span class="badge badge--structure">结构</span>
+          <span class="level level--basic">
+            基础
+          </span>
+          <span class="detail-cat">面向对象</span>
+        </div>
+        <h1>继承</h1>
+        <p class="detail-subtitle">class Child(Parent):</p>
+        <p class="detail-summary">子类复用父类的属性和方法，并可以重写或扩展。</p>
+        <div class="detail-tags">
+          <span class="tag">继承</span><span class="tag">inheritance</span><span class="tag">super</span><span class="tag">多态</span>
+        </div>
+      </header>
+
+      <div class="detail-grid">
+        <div class="detail-main">
+          
+            <section class="section">
+              <h2><span class="section-number">01</span>语法</h2>
+              <div class="syntax-box"><code>class 子类(父类):
+    ...</code></div>
+            </section>
+          
+
+          <section class="section">
+            <h2><span class="section-number">02</span>示例代码</h2>
+            <div class="code-block">
+              <div class="code-bar">
+                <span class="code-lang">Python</span>
+                <span class="code-file">inheritance.py</span>
+                <button class="copy-button" type="button" data-copy>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="8" y="8" width="11" height="11" rx="2"></rect>
+                    <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
+                  </svg>
+                  <span>复制代码</span>
+                </button>
+              </div>
+              <pre class="code-body"><code><span class="k">class</span><span class="w"> </span><span class="nc">Animal</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">speak</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"..."</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Dog</span><span class="p">(</span><span class="n">Animal</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">speak</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: 汪汪"</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Cat</span><span class="p">(</span><span class="n">Animal</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">speak</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: 喵喵"</span>
+
+<span class="k">for</span> <span class="n">animal</span> <span class="ow">in</span> <span class="p">[</span><span class="n">Dog</span><span class="p">(</span><span class="s2">"旺财"</span><span class="p">),</span> <span class="n">Cat</span><span class="p">(</span><span class="s2">"咪咪"</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">animal</span><span class="o">.</span><span class="n">speak</span><span class="p">())</span></code></pre>
+            </div>
+
+            
+              <div class="output-block">
+                <div class="output-head">运行输出</div>
+                <pre><code>旺财: 汪汪
+咪咪: 喵喵
+</code></pre>
+              </div>
+            
+          </section>
+
+          <section class="section prose">
+            <h2><span class="section-number">03</span>说明</h2>
+            
+              <p>子类在类名后的括号里写父类，就继承了父类的属性和方法。子类可以重写同名方法，也可以用 super() 调用父类实现。</p>
+            
+              <p>继承表达“is-a”关系。若两个对象只是组合使用，优先用组合而不是继承。</p>
+            
+
+            
+              <div class="notice">
+                <div class="notice-title">
+                  <span class="notice-icon" aria-hidden="true">!</span>
+                  注意
+                </div>
+                <ul>
+                  
+                    <li>重写 __init__ 时，通常要先调用 super().__init__(...)。</li>
+                  
+                    <li>多层继承会增加复杂度，能用组合解决时不要滥用继承。</li>
+                  
+                </ul>
+              </div>
+            
+          </section>
+        </div>
+
+        <aside class="detail-aside">
+          <div class="aside-card">
+            <p class="aside-label">条目信息</p>
+            <dl class="meta-list">
+              <div>
+                <dt>分类</dt>
+                <dd><a href="../index.html?category=%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1">面向对象</a></dd>
+              </div>
+              <div>
+                <dt>类型</dt>
+                <dd>结构</dd>
+              </div>
+              <div>
+                <dt>难度</dt>
+                <dd>基础</dd>
+              </div>
+            </dl>
+          </div>
+
+          
+            <div class="aside-card">
+              <p class="aside-label">相关条目</p>
+              <nav class="related-list" aria-label="相关条目">
+                
+                  <a class="related-link" href="class.html">
+                    <span class="related-title">类与对象</span>
+                    <span class="related-arrow" aria-hidden="true">→</span>
+                  </a>
+                
+                  <a class="related-link" href="init.html">
+                    <span class="related-title">__init__ 构造方法</span>
+                    <span class="related-arrow" aria-hidden="true">→</span>
+                  </a>
+                
+                  <a class="related-link" href="isinstance.html">
+                    <span class="related-title">isinstance()</span>
+                    <span class="related-arrow" aria-hidden="true">→</span>
+                  </a>
+                
+              </nav>
+            </div>
+          
+
+          <a class="aside-random" href="../random.html">
+            随机看一条
+            <span aria-hidden="true">↗</span>
+          </a>
+        </aside>
+      </div>
+
+      <nav class="pager" aria-label="同分类上下篇">
+        
+          <a class="pager-link" href="init.html">
+            <small>← 上一篇</small>
+            <span>__init__ 构造方法</span>
+          </a>
+        
+
+        
+          <a class="pager-link pager-link--next" href="dataclass.html">
+            <small>下一篇 →</small>
+            <span>dataclass</span>
+          </a>
+        
+      </nav>
+    </article>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><span class="footer-brand">PyRef</span> · 为 Python 学习者整理</p>
+      <p>63 条速查 · Python 3.10+ · Flask + Pygments</p>
+    </div>
+  </footer>
+
+  <script src="../static/static.js" defer></script>
+</body>
+</html>

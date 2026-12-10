@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="可搜索的 Python 基础速查：函数、语法、数据结构与常用代码示例。">
+  <title>if __name__ == &#34;__main__&#34; · PyRef</title>
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body data-home="../index.html">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" aria-label="PyRef 首页">
+        <span class="brand-mark" aria-hidden="true">Py</span>
+        <span class="brand-name">
+          PyRef
+          <span class="brand-sub">Python 基础速查</span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="主导航">
+        <a href="../index.html">全部条目</a>
+        <a href="../index.html#browse">分类</a>
+        <a href="../random.html">随便看看</a>
+        <span class="key-hint"><kbd>/</kbd> 搜索</span>
+      </nav>
+    </div>
+  </header>
+
+  
+  <main class="detail-page" id="main">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../index.html">速查</a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html?category=%E6%96%87%E4%BB%B6%E4%B8%8E%E6%A8%A1%E5%9D%97">文件与模块</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">if __name__ == &#34;__main__&#34;</span>
+    </nav>
+
+    <article class="detail-card">
+      <header class="detail-head">
+        <div class="detail-badges">
+          <span class="badge badge--structure">结构</span>
+          <span class="level level--basic">
+            基础
+          </span>
+          <span class="detail-cat">文件与模块</span>
+        </div>
+        <h1>if __name__ == &#34;__main__&#34;</h1>
+        <p class="detail-subtitle">脚本入口判断</p>
+        <p class="detail-summary">让文件既能直接运行，也能被其他模块安全导入。</p>
+        <div class="detail-tags">
+          <span class="tag">__main__</span><span class="tag">入口</span><span class="tag">脚本</span><span class="tag">模块</span>
+        </div>
+      </header>
+
+      <div class="detail-grid">
+        <div class="detail-main">
+          
+            <section class="section">
+              <h2><span class="section-number">01</span>语法</h2>
+              <div class="syntax-box"><code>if __name__ == &#34;__main__&#34;:
+    main()</code></div>
+            </section>
+          
+
+          <section class="section">
+            <h2><span class="section-number">02</span>示例代码</h2>
+            <div class="code-block">
+              <div class="code-bar">
+                <span class="code-lang">Python</span>
+                <span class="code-file">main-guard.py</span>
+                <button class="copy-button" type="button" data-copy>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="8" y="8" width="11" height="11" rx="2"></rect>
+                    <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
+                  </svg>
+                  <span>复制代码</span>
+                </button>
+              </div>
+              <pre class="code-body"><code><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"程序开始运行"</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span></code></pre>
+            </div>
+
+            
+              <div class="output-block">
+                <div class="output-head">运行输出</div>
+                <pre><code>程序开始运行
+</code></pre>
+              </div>
+            
+          </section>
+
+          <section class="section prose">
+            <h2><span class="section-number">03</span>说明</h2>
+            
+              <p>直接运行文件时，Python 会把 __name__ 设为 &#34;__main__&#34;；被其他文件 import 时，__name__ 是模块名。</p>
+            
+              <p>把主逻辑放进 main()，再用这个判断调用，可以避免导入模块时意外执行程序。</p>
+            
+
+            
+              <div class="notice">
+                <div class="notice-title">
+                  <span class="notice-icon" aria-hidden="true">!</span>
+                  注意
+                </div>
+                <ul>
+                  
+                    <li>这不是强制要求，但写可复用脚本时是很好的习惯。</li>
+                  
+                    <li>测试时可以 import 模块并调用其中的函数，而不会触发 main()。</li>
+                  
+                </ul>
+              </div>
+            
+          </section>
+        </div>
+
+        <aside class="detail-aside">
+          <div class="aside-card">
+            <p class="aside-label">条目信息</p>
+            <dl class="meta-list">
+              <div>
+                <dt>分类</dt>
+                <dd><a href="../index.html?category=%E6%96%87%E4%BB%B6%E4%B8%8E%E6%A8%A1%E5%9D%97">文件与模块</a></dd>
+              </div>
+              <div>
+                <dt>类型</dt>
+                <dd>结构</dd>
+              </div>
+              <div>
+                <dt>难度</dt>
+                <dd>基础</dd>
+              </div>
+            </dl>
+          </div>
+
+          
+            <div class="aside-card">
+              <p class="aside-label">相关条目</p>
+              <nav class="related-list" aria-label="相关条目">
+                
+                  <a class="related-link" href="import.html">
+                    <span class="related-title">import 导入</span>
+                    <span class="related-arrow" aria-hidden="true">→</span>
+                  </a>
+                
+                  <a class="related-link" href="def.html">
+                    <span class="related-title">定义函数</span>
+                    <span class="related-arrow" aria-hidden="true">→</span>
+                  </a>
+                
+              </nav>
+            </div>
+          
+
+          <a class="aside-random" href="../random.html">
+            随机看一条
+            <span aria-hidden="true">↗</span>
+          </a>
+        </aside>
+      </div>
+
+      <nav class="pager" aria-label="同分类上下篇">
+        
+          <a class="pager-link" href="import.html">
+            <small>← 上一篇</small>
+            <span>import 导入</span>
+          </a>
+        
+
+        
+          <span class="pager-spacer"></span>
+        
+      </nav>
+    </article>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><span class="footer-brand">PyRef</span> · 为 Python 学习者整理</p>
+      <p>63 条速查 · Python 3.10+ · Flask + Pygments</p>
+    </div>
+  </footer>
+
+  <script src="../static/static.js" defer></script>
+</body>
+</html>

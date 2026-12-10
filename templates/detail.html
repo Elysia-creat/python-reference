@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}{{ entry['title'] }} · PyRef{% endblock %}
+
+{% block content %}
+  <main class="detail-page" id="main">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="{{ url_for('index') }}">速查</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ url_for('index', category=entry['category']) }}">{{ entry['category'] }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ entry['title'] }}</span>
+    </nav>
+
+    <article class="detail-card">
+      <header class="detail-head">
+        <div class="detail-badges">
+          <span class="badge badge--{{ kind_slug(entry['kind']) }}">{{ entry['kind'] }}</span>
+          <span class="level {% if entry['level'] == '基础' %}level--basic{% else %}level--advanced{% endif %}">
+            {{ entry['level'] }}
+          </span>
+          <span class="detail-cat">{{ entry['category'] }}</span>
+        </div>
+        <h1>{{ entry['title'] }}</h1>
+        <p class="detail-subtitle">{{ entry['subtitle'] }}</p>
+        <p class="detail-summary">{{ entry['summary'] }}</p>
+        <div class="detail-tags">
+          {% for tag in entry['tags'] %}<span class="tag">{{ tag }}</span>{% endfor %}
+        </div>
+      </header>
+
+      <div class="detail-grid">
+        <div class="detail-main">
+          {% if entry['syntax'] %}
+            <section class="section">
+              <h2><span class="section-number">01</span>语法</h2>
+              <div class="syntax-box"><code>{{ entry['syntax'] }}</code></div>
+            </section>
+          {% endif %}
+
+          <section class="section">
+            <h2><span class="section-number">02</span>示例代码</h2>
+            <div class="code-block">
+              <div class="code-bar">
+                <span class="code-lang">Python</span>
+                <span class="code-file">{{ entry['id'] }}.py</span>
+                <button class="copy-button" type="button" data-copy>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="8" y="8" width="11" height="11" rx="2"></rect>
+                    <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
+                  </svg>
+                  <span>复制代码</span>
+                </button>
+              </div>
+              <pre class="code-body"><code>{{ entry['code']|pygments }}</code></pre>
+            </div>
+
+            {% if entry['output'] %}
+              <div class="output-block">
+                <div class="output-head">运行输出</div>
+                <pre><code>{{ entry['output'] }}</code></pre>
+              </div>
+            {% endif %}
+          </section>
+
+          <section class="section prose">
+            <h2><span class="section-number">03</span>说明</h2>
+            {% for paragraph in entry['description'] %}
+              <p>{{ paragraph }}</p>
+            {% endfor %}
+
+            {% if entry['notes'] %}
+              <div class="notice">
+                <div class="notice-title">
+                  <span class="notice-icon" aria-hidden="true">!</span>
+                  注意
+                </div>
+                <ul>
+                  {% for note in entry['notes'] %}
+                    <li>{{ note }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+          </section>
+        </div>
+
+        <aside class="detail-aside">
+          <div class="aside-card">
+            <p class="aside-label">条目信息</p>
+            <dl class="meta-list">
+              <div>
+                <dt>分类</dt>
+                <dd><a href="{{ url_for('index', category=entry['category']) }}">{{ entry['category'] }}</a></dd>
+              </div>
+              <div>
+                <dt>类型</dt>
+                <dd>{{ entry['kind'] }}</dd>
+              </div>
+              <div>
+                <dt>难度</dt>
+                <dd>{{ entry['level'] }}</dd>
+              </div>
+            </dl>
+          </div>
+
+          {% if related %}
+            <div class="aside-card">
+              <p class="aside-label">相关条目</p>
+              <nav class="related-list" aria-label="相关条目">
+                {% for item in related %}
+                  <a class="related-link" href="{{ url_for('entry_detail', entry_id=item['id']) }}">
+                    <span class="related-title">{{ item['title'] }}</span>
+                    <span class="related-arrow" aria-hidden="true">→</span>
+                  </a>
+                {% endfor %}
+              </nav>
+            </div>
+          {% endif %}
+
+          <a class="aside-random" href="{{ url_for('random_entry') }}">
+            随机看一条
+            <span aria-hidden="true">↗</span>
+          </a>
+        </aside>
+      </div>
+
+      <nav class="pager" aria-label="同分类上下篇">
+        {% if previous_entry %}
+          <a class="pager-link" href="{{ url_for('entry_detail', entry_id=previous_entry['id']) }}">
+            <small>← 上一篇</small>
+            <span>{{ previous_entry['title'] }}</span>
+          </a>
+        {% else %}
+          <span class="pager-spacer"></span>
+        {% endif %}
+
+        {% if next_entry %}
+          <a class="pager-link pager-link--next" href="{{ url_for('entry_detail', entry_id=next_entry['id']) }}">
+            <small>下一篇 →</small>
+            <span>{{ next_entry['title'] }}</span>
+          </a>
+        {% else %}
+          <span class="pager-spacer"></span>
+        {% endif %}
+      </nav>
+    </article>
+  </main>
+{% endblock %}

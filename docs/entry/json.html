@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="可搜索的 Python 基础速查：函数、语法、数据结构与常用代码示例。">
+  <title>JSON 读写 · PyRef</title>
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body data-home="../index.html">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" aria-label="PyRef 首页">
+        <span class="brand-mark" aria-hidden="true">Py</span>
+        <span class="brand-name">
+          PyRef
+          <span class="brand-sub">Python 基础速查</span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="主导航">
+        <a href="../index.html">全部条目</a>
+        <a href="../index.html#browse">分类</a>
+        <a href="../random.html">随便看看</a>
+        <span class="key-hint"><kbd>/</kbd> 搜索</span>
+      </nav>
+    </div>
+  </header>
+
+  
+  <main class="detail-page" id="main">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../index.html">速查</a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html?category=%E6%96%87%E4%BB%B6%E4%B8%8E%E6%A8%A1%E5%9D%97">文件与模块</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">JSON 读写</span>
+    </nav>
+
+    <article class="detail-card">
+      <header class="detail-head">
+        <div class="detail-badges">
+          <span class="badge badge--example">示例</span>
+          <span class="level level--basic">
+            基础
+          </span>
+          <span class="detail-cat">文件与模块</span>
+        </div>
+        <h1>JSON 读写</h1>
+        <p class="detail-subtitle">json.dumps / json.loads</p>
+        <p class="detail-summary">用标准库 json 在 Python 对象和 JSON 文本之间转换。</p>
+        <div class="detail-tags">
+          <span class="tag">json</span><span class="tag">序列化</span><span class="tag">文件</span><span class="tag">ensure_ascii</span>
+        </div>
+      </header>
+
+      <div class="detail-grid">
+        <div class="detail-main">
+          
+            <section class="section">
+              <h2><span class="section-number">01</span>语法</h2>
+              <div class="syntax-box"><code>json.dumps(obj) · json.loads(text)</code></div>
+            </section>
+          
+
+          <section class="section">
+            <h2><span class="section-number">02</span>示例代码</h2>
+            <div class="code-block">
+              <div class="code-bar">
+                <span class="code-lang">Python</span>
+                <span class="code-file">json.py</span>
+                <button class="copy-button" type="button" data-copy>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="8" y="8" width="11" height="11" rx="2"></rect>
+                    <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
+                  </svg>
+                  <span>复制代码</span>
+                </button>
+              </div>
+              <pre class="code-body"><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Ada"</span><span class="p">,</span> <span class="s2">"skills"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Python"</span><span class="p">,</span> <span class="s2">"SQL"</span><span class="p">],</span> <span class="s2">"active"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+<span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"user.json"</span><span class="p">)</span>
+
+<span class="n">path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+    <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span>
+    <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">loaded</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">loaded</span><span class="p">[</span><span class="s2">"name"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">loaded</span><span class="p">[</span><span class="s2">"skills"</span><span class="p">])</span></code></pre>
+            </div>
+
+            
+              <div class="output-block">
+                <div class="output-head">运行输出</div>
+                <pre><code>Ada
+[&#39;Python&#39;, &#39;SQL&#39;]
+</code></pre>
+              </div>
+            
+          </section>
+
+          <section class="section prose">
+            <h2><span class="section-number">03</span>说明</h2>
+            
+              <p>json.dumps() 把 Python 对象编码成 JSON 字符串，json.loads() 把 JSON 字符串解析回 Python 对象。带 s 的版本处理字符串，不带 s 的 dump/load 处理文件对象。</p>
+            
+              <p>JSON 的键必须是字符串，支持的对象是字典、列表、字符串、数字、布尔值和 null。</p>
+            
+
+            
+              <div class="notice">
+                <div class="notice-title">
+                  <span class="notice-icon" aria-hidden="true">!</span>
+                  注意
+                </div>
+                <ul>
+                  
+                    <li>ensure_ascii=False 可以让中文直接显示，而不是转成 \uXXXX。</li>
+                  
+                    <li>JSON 没有元组和集合；元组会被编码成数组，集合会报 TypeError。</li>
+                  
+                </ul>
+              </div>
+            
+          </section>
+        </div>
+
+        <aside class="detail-aside">
+          <div class="aside-card">
+            <p class="aside-label">条目信息</p>
+            <dl class="meta-list">
+              <div>
+                <dt>分类</dt>
+                <dd><a href="../index.html?category=%E6%96%87%E4%BB%B6%E4%B8%8E%E6%A8%A1%E5%9D%97">文件与模块</a></dd>
+              </div>
+              <div>
+                <dt>类型</dt>
+                <dd>示例</dd>
+              </div>
+              <div>
+                <dt>难度</dt>
+                <dd>基础</dd>
+              </div>
+            </dl>
+          </div>
+
+          
+            <div class="aside-card">
+              <p class="aside-label">相关条目</p>
+              <nav class="related-list" aria-label="相关条目">
+                
+                  <a class="related-link" href="open-file.html">
+                    <span class="related-title">with open 文件读写</span>
+                    <span class="related-arrow" aria-hidden="true">→</span>
+                  </a>
+                
+                  <a class="related-link" href="pathlib.html">
+                    <span class="related-title">pathlib 路径操作</span>
+                    <span class="related-arrow" aria-hidden="true">→</span>
+                  </a>
+                
+                  <a class="related-link" href="dict.html">
+                    <span class="related-title">字典 dict</span>
+                    <span class="related-arrow" aria-hidden="true">→</span>
+                  </a>
+                
+              </nav>
+            </div>
+          
+
+          <a class="aside-random" href="../random.html">
+            随机看一条
+            <span aria-hidden="true">↗</span>
+          </a>
+        </aside>
+      </div>
+
+      <nav class="pager" aria-label="同分类上下篇">
+        
+          <a class="pager-link" href="open-file.html">
+            <small>← 上一篇</small>
+            <span>with open 文件读写</span>
+          </a>
+        
+
+        
+          <a class="pager-link pager-link--next" href="pathlib.html">
+            <small>下一篇 →</small>
+            <span>pathlib 路径操作</span>
+          </a>
+        
+      </nav>
+    </article>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><span class="footer-brand">PyRef</span> · 为 Python 学习者整理</p>
+      <p>63 条速查 · Python 3.10+ · Flask + Pygments</p>
+    </div>
+  </footer>
+
+  <script src="../static/static.js" defer></script>
+</body>
+</html>

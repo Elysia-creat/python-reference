@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="可搜索的 Python 基础速查：函数、语法、数据结构与常用代码示例。">
+  <title>PyRef · Python 基础速查</title>
+  <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body data-home="index.html">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="PyRef 首页">
+        <span class="brand-mark" aria-hidden="true">Py</span>
+        <span class="brand-name">
+          PyRef
+          <span class="brand-sub">Python 基础速查</span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="主导航">
+        <a href="index.html">全部条目</a>
+        <a href="index.html#browse">分类</a>
+        <a href="random.html">随便看看</a>
+        <span class="key-hint"><kbd>/</kbd> 搜索</span>
+      </nav>
+    </div>
+  </header>
+
+  
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="kicker">PYTHON FIELD GUIDE</p>
+        <h1>写 Python 时，<br><span>随手查一下。</span></h1>
+        <p class="hero-lead">函数怎么用、语法怎么写、数据结构怎么选——搜一下，代码和解释都在这里。</p>
+
+        <form class="search-form" action="index.html" method="get" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"></circle>
+            <path d="m16 16 4.2 4.2"></path>
+          </svg>
+          <input
+            id="search-input"
+            name="q"
+            type="search"
+            value=""
+            maxlength="80"
+            placeholder="搜索函数、语法或代码，例如：列表推导式"
+            autocomplete="off"
+            aria-label="搜索 Python 知识"
+          >
+          
+          
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <button type="submit" class="search-button">搜索</button>
+        </form>
+
+        <nav class="quick-links" aria-label="热门搜索">
+          <span>常搜：</span>
+          <a href="index.html?q=%E5%88%97%E8%A1%A8%E6%8E%A8%E5%AF%BC%E5%BC%8F">列表推导式</a>
+          <a href="index.html?q=f-string">f-string</a>
+          <a href="index.html?q=%E5%AD%97%E5%85%B8">字典</a>
+          <a href="index.html?q=try+except">try except</a>
+          <a href="index.html?q=enumerate">enumerate</a>
+          <a href="index.html?q=%E8%A3%85%E9%A5%B0%E5%99%A8">装饰器</a>
+        </nav>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="editor-glow"></div>
+        <div class="editor">
+          <div class="editor-bar">
+            <span class="dot dot--red"></span>
+            <span class="dot dot--yellow"></span>
+            <span class="dot dot--green"></span>
+            <span class="editor-file">hello.py</span>
+          </div>
+          <pre class="editor-code"><code><span class="tok-k">def</span> <span class="tok-f">greet</span>(name: <span class="tok-nb">str</span>) -&gt; <span class="tok-nb">str</span>:
+    <span class="tok-k">return</span> <span class="tok-s">f"Hello, {name}!"</span>
+
+<span class="tok-f">print</span>(<span class="tok-f">greet</span>(<span class="tok-s">"Python"</span>))</code></pre>
+        </div>
+        <div class="hero-stat">
+          <strong>63</strong>
+          <span>条可搜索速查</span>
+        </div>
+        <div class="hero-tag">9 大分类</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="page" id="main">
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <p class="sidebar-heading">分类浏览</p>
+        <nav class="cat-list" aria-label="按分类浏览">
+          
+            <a class="cat-link is-active"
+               href="index.html">
+              <span>全部</span>
+              <span class="cat-count">63</span>
+            </a>
+          
+            <a class="cat-link "
+               href="index.html?category=%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95">
+              <span>基础语法</span>
+              <span class="cat-count">8</span>
+            </a>
+          
+            <a class="cat-link "
+               href="index.html?category=%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84">
+              <span>数据结构</span>
+              <span class="cat-count">12</span>
+            </a>
+          
+            <a class="cat-link "
+               href="index.html?category=%E6%8E%A7%E5%88%B6%E6%B5%81">
+              <span>控制流</span>
+              <span class="cat-count">6</span>
+            </a>
+          
+            <a class="cat-link "
+               href="index.html?category=%E5%87%BD%E6%95%B0">
+              <span>函数</span>
+              <span class="cat-count">10</span>
+            </a>
+          
+            <a class="cat-link "
+               href="index.html?category=%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1">
+              <span>面向对象</span>
+              <span class="cat-count">5</span>
+            </a>
+          
+            <a class="cat-link "
+               href="index.html?category=%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86">
+              <span>异常处理</span>
+              <span class="cat-count">4</span>
+            </a>
+          
+            <a class="cat-link "
+               href="index.html?category=%E6%96%87%E4%BB%B6%E4%B8%8E%E6%A8%A1%E5%9D%97">
+              <span>文件与模块</span>
+              <span class="cat-count">5</span>
+            </a>
+          
+            <a class="cat-link "
+               href="index.html?category=%E5%86%85%E7%BD%AE%E5%87%BD%E6%95%B0">
+              <span>内置函数</span>
+              <span class="cat-count">10</span>
+            </a>
+          
+            <a class="cat-link "
+               href="index.html?category=%E6%A0%87%E5%87%86%E5%BA%93">
+              <span>标准库</span>
+              <span class="cat-count">3</span>
+            </a>
+          
+        </nav>
+      </div>
+      <div class="sidebar-note">
+        <span class="note-dot" aria-hidden="true"></span>
+        <p><strong>新手建议</strong><br>先搜函数名，再读示例，最后改一改自己运行。</p>
+      </div>
+    </aside>
+
+    <section class="results" id="browse">
+      <div class="results-head">
+        <div>
+          <p class="eyebrow">
+            BROWSE / ALL ENTRIES
+          </p>
+          <h2>
+            <span id="result-title">全部速查</span>
+            <span class="count-pill">63</span>
+          </h2>
+        </div>
+        <a class="clear-link" id="clear-filters" href="index.html"
+           hidden>清除筛选</a>
+      </div>
+
+      <div class="kind-row">
+        <div class="kind-chips" role="group" aria-label="按类型筛选">
+          
+            <a class="kind-chip is-active"
+               href="index.html">
+              全部
+            </a>
+          
+            <a class="kind-chip "
+               href="index.html?kind=%E8%AF%AD%E6%B3%95">
+              语法<span>21</span>
+            </a>
+          
+            <a class="kind-chip "
+               href="index.html?kind=%E5%87%BD%E6%95%B0">
+              函数<span>18</span>
+            </a>
+          
+            <a class="kind-chip "
+               href="index.html?kind=%E7%BB%93%E6%9E%84">
+              结构<span>10</span>
+            </a>
+          
+            <a class="kind-chip "
+               href="index.html?kind=%E7%A4%BA%E4%BE%8B">
+              示例<span>14</span>
+            </a>
+          
+        </div>
+        <span class="sort-note">共 63 条</span>
+      </div>
+
+      
+        <div class="card-grid">
+          
+            <a class="entry-card" href="entry/variables.html" data-search="变量与赋值 name = value 基础语法 语法 variable assignment 变量 赋值 动态类型 交换 变量只是名字到对象的引用，不需要提前声明类型。 变量名 = 值 python 是动态类型语言：赋值时才创建变量，变量的类型由它指向的对象决定。同一个变量名可以重新绑定到不同类型的对象。 赋值不会复制对象。两个变量可能指向同一个可变对象，修改其中一个会影响另一个。 name = &quot;ada&quot; age = 36 score = 9.5 # 同时赋值 width, height = 3, 4 # 交换两个变量 width, height = height, width print(name, age, score) print(width, height)" data-category="基础语法" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">基础语法</span>
+              </div>
+              <h3>变量与赋值</h3>
+              <p class="card-summary">变量只是名字到对象的引用，不需要提前声明类型。</p>
+              <pre class="card-code"><code>name = &#34;Ada&#34;
+age = 36
+score = 9.5
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">变量</span><span class="tag">赋值</span><span class="tag">动态类型</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/data-types.html" data-search="基本数据类型 int · float · str · bool · none 基础语法 结构 data types 数据类型 类型 int float str bool none type python 最常用的五种基础值类型：整数、浮点数、字符串、布尔值和空值。 type(value) 整数 int、浮点数 float、字符串 str、布尔值 bool 和空值 none 是日常代码中最常见的基础类型。type() 可以查看对象的类型。 列表、元组、字典、集合属于容器类型，会在“数据结构”分类中单独介绍。 values = [42, 3.14, &quot;python&quot;, true, none] for value in values: print(value, type(value).__name__)" data-category="基础语法" data-kind="结构">
+              <div class="card-top">
+                <span class="badge badge--structure">结构</span>
+                <span class="card-cat">基础语法</span>
+              </div>
+              <h3>基本数据类型</h3>
+              <p class="card-summary">Python 最常用的五种基础值类型：整数、浮点数、字符串、布尔值和空值。</p>
+              <pre class="card-code"><code>values = [42, 3.14, &#34;Python&#34;, True, None]
+
+for value in values:
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">int</span><span class="tag">float</span><span class="tag">str</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/f-string.html" data-search="f-string 格式化 f&quot;hello, {name}!&quot; 基础语法 语法 f string 格式化字符串 字符串插值 字符串 格式化 f-string format 在字符串前加 f，把变量和表达式直接嵌进字符串。 f&quot;文本 {表达式}&quot; f-string 是 python 3.6+ 推荐的字符串格式化方式。花括号里可以放变量、运算、函数调用，甚至格式说明符。 格式说明符写在冒号后面，例如 :.2f 保留两位小数，:, 添加千位分隔符，!r 使用 repr。 name = &quot;ada&quot; score = 92.456 print(f&quot;hello, {name}!&quot;) print(f&quot;得分：{score:.1f}&quot;) print(f&quot;大数字：{1234567:,}&quot;) print(f&quot;表达式：{2 + 3 = }&quot;)" data-category="基础语法" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">基础语法</span>
+              </div>
+              <h3>f-string 格式化</h3>
+              <p class="card-summary">在字符串前加 f，把变量和表达式直接嵌进字符串。</p>
+              <pre class="card-code"><code>name = &#34;Ada&#34;
+score = 92.456
+
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">字符串</span><span class="tag">格式化</span><span class="tag">f-string</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/operators.html" data-search="常用运算符 + - * / // % ** 基础语法 语法 operators arithmetic 逻辑运算 运算符 算术 比较 逻辑 in 算术、比较、逻辑和成员运算符，是写表达式的基础。 a + b · a // b · a ** b · a in b / 总是得到浮点数，// 是向下取整的整除，% 取余，** 是幂运算。比较运算返回 bool。 and、or、not 是逻辑运算符，并且具有短路行为；in 用来判断成员是否存在。 a, b = 7, 2 print(a + b, a - b, a * b) print(a / b) # 3.5 print(a // b) # 3 print(a % b) # 1 print(a ** b) # 49 print(1 &lt; a &lt; 10) print(&quot;py&quot; in &quot;python&quot;)" data-category="基础语法" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">基础语法</span>
+              </div>
+              <h3>常用运算符</h3>
+              <p class="card-summary">算术、比较、逻辑和成员运算符，是写表达式的基础。</p>
+              <pre class="card-code"><code>a, b = 7, 2
+
+print(a + b, a - b, a * b)
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">运算符</span><span class="tag">算术</span><span class="tag">比较</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/comments.html" data-search="注释与文档字符串 # 注释 / &quot;&quot;&quot;文档字符串&quot;&quot;&quot; 基础语法 语法 comment docstring 文档字符串 注释 docstring 文档 help 用注释解释为什么，用文档字符串说明函数和模块怎么用。 # 注释内容 &quot;&quot;&quot;文档字符串&quot;&quot;&quot; # 后面的内容会被解释器忽略，适合写行内说明。函数、类、模块开头的三引号字符串会成为 docstring，可以通过 help() 查看。 好的注释解释“为什么”，而不是重复代码已经说清楚的“做了什么”。 def average(numbers): &quot;&quot;&quot;返回一组数字的平均值。&quot;&quot;&quot; return sum(numbers) / len(numbers) # 这里的空列表需要单独处理 print(average([80, 90, 100])) help(average)" data-category="基础语法" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">基础语法</span>
+              </div>
+              <h3>注释与文档字符串</h3>
+              <p class="card-summary">用注释解释为什么，用文档字符串说明函数和模块怎么用。</p>
+              <pre class="card-code"><code>def average(numbers):
+    &#34;&#34;&#34;返回一组数字的平均值。&#34;&#34;&#34;
+    return sum(numbers) / len(numbers)
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">注释</span><span class="tag">docstring</span><span class="tag">文档</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/type-conversion.html" data-search="类型转换 int() · float() · str() · list() 基础语法 函数 type conversion cast 转换 类型转换 int float str bool 用构造函数在基础类型之间转换，转换失败会抛出异常。 int(value) · float(value) · str(value) int()、float()、str()、bool()、list() 等既是类型也是转换函数。字符串转数字时，内容必须合法，否则会抛出 valueerror。 bool() 会把空字符串、0、空容器和 none 转为 false，其余大多数对象为 true。 print(int(&quot;42&quot;)) print(float(&quot;3.14&quot;)) print(str(2026)) print(list(&quot;abc&quot;)) print(bool(&quot;&quot;), bool(&quot;0&quot;)) try: int(&quot;hello&quot;) except valueerror as error: print(&quot;转换失败:&quot;, error)" data-category="基础语法" data-kind="函数">
+              <div class="card-top">
+                <span class="badge badge--function">函数</span>
+                <span class="card-cat">基础语法</span>
+              </div>
+              <h3>类型转换</h3>
+              <p class="card-summary">用构造函数在基础类型之间转换，转换失败会抛出异常。</p>
+              <pre class="card-code"><code>print(int(&#34;42&#34;))
+print(float(&#34;3.14&#34;))
+print(str(2026))
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">类型转换</span><span class="tag">int</span><span class="tag">float</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/truthiness.html" data-search="真值判断 if value: 基础语法 语法 truthy falsy 布尔判断 真值 bool if 空值 空值、零和空容器在条件判断中视为 false。 if value: ... python 不要求条件必须是 bool：if、while、and 等会自动调用对象的真值。空字符串、空列表、空字典、0、none 都是假值。 因此判断容器是否为空可以直接写 if items:，比 if len(items) &gt; 0: 更 pythonic。 values = [&quot;&quot;, [], {}, 0, none, &quot;python&quot;, [1]] for value in values: if value: print(repr(value), &quot;-&gt; true&quot;) else: print(repr(value), &quot;-&gt; false&quot;)" data-category="基础语法" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">基础语法</span>
+              </div>
+              <h3>真值判断</h3>
+              <p class="card-summary">空值、零和空容器在条件判断中视为 False。</p>
+              <pre class="card-code"><code>values = [&#34;&#34;, [], {}, 0, None, &#34;Python&#34;, [1]]
+
+for value in values:
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">真值</span><span class="tag">bool</span><span class="tag">if</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/none.html" data-search="none 与 is value is none 基础语法 语法 null none is none none is 空值 默认参数 none 表示“没有值”，判断时使用 is none。 value is none none 是一个单例对象，通常表示缺失、未初始化或函数没有返回值。不要用 == none，应使用 is none。 is 比较对象身份，== 比较值。对 none 来说两者结果通常一样，但 is none 更明确、更快，也不会被自定义的 __eq__ 干扰。 result = none if result is none: print(&quot;还没有结果&quot;) def greet(name=none): if name is none: name = &quot;陌生人&quot; return f&quot;你好，{name}&quot; print(greet()) print(greet(&quot;ada&quot;))" data-category="基础语法" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">基础语法</span>
+              </div>
+              <h3>None 与 is</h3>
+              <p class="card-summary">None 表示“没有值”，判断时使用 is None。</p>
+              <pre class="card-code"><code>result = None
+
+if result is None:
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">None</span><span class="tag">is</span><span class="tag">空值</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/list.html" data-search="列表 list [1, 2, 3] 数据结构 结构 list 数组 array list 列表 容器 索引 有序、可变、可重复的容器，适合按位置保存一组元素。 items = [value1, value2, value3] 列表用方括号创建，元素之间有顺序，可以通过从 0 开始的索引访问。列表是可变对象，可以追加、删除和修改元素。 负数索引从末尾开始计数，-1 表示最后一个元素。切片可以一次取出多个元素。 fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;] print(fruits[0]) print(fruits[-1]) print(fruits[1:3]) fruits.append(&quot;orange&quot;) fruits[0] = &quot;pear&quot; print(fruits) print(len(fruits))" data-category="数据结构" data-kind="结构">
+              <div class="card-top">
+                <span class="badge badge--structure">结构</span>
+                <span class="card-cat">数据结构</span>
+              </div>
+              <h3>列表 list</h3>
+              <p class="card-summary">有序、可变、可重复的容器，适合按位置保存一组元素。</p>
+              <pre class="card-code"><code>fruits = [&#34;apple&#34;, &#34;banana&#34;, &#34;cherry&#34;]
+
+print(fruits[0])
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">list</span><span class="tag">列表</span><span class="tag">容器</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/tuple.html" data-search="元组 tuple (1, 2, 3) 数据结构 结构 tuple 固定列表 tuple 元组 不可变 解包 有序、不可变的容器，适合表示固定结构的数据。 point = (x, y) 元组和列表很像，但创建后不能修改。它适合表示不会变的记录，例如坐标、rgb 颜色或数据库中的一行。 元组可以解包成多个变量，也可以作为字典的键，前提是元组中的每个元素都可哈希。 point = (3, 5) x, y = point print(point[0]) print(x, y) print(point + (7,)) print(len(point)) single = (42,) print(type(single).__name__, single)" data-category="数据结构" data-kind="结构">
+              <div class="card-top">
+                <span class="badge badge--structure">结构</span>
+                <span class="card-cat">数据结构</span>
+              </div>
+              <h3>元组 tuple</h3>
+              <p class="card-summary">有序、不可变的容器，适合表示固定结构的数据。</p>
+              <pre class="card-code"><code>point = (3, 5)
+x, y = point
+
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">tuple</span><span class="tag">元组</span><span class="tag">不可变</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/dict.html" data-search="字典 dict {&quot;name&quot;: &quot;ada&quot;, &quot;age&quot;: 36} 数据结构 结构 dictionary map 哈希表 dict 字典 键值对 映射 键值对集合，通过键快速查找值。 data = {&quot;key&quot;: value} 字典保存键到值的映射，键必须唯一且可哈希，通常使用字符串或数字。python 3.7+ 会保持键的插入顺序。 用 data[key] 读取不存在的键会抛出 keyerror；不确定键是否存在时，使用 get() 并提供默认值。 user = {&quot;name&quot;: &quot;ada&quot;, &quot;age&quot;: 36} print(user[&quot;name&quot;]) print(user.get(&quot;email&quot;)) print(user.get(&quot;email&quot;, &quot;未填写&quot;)) user[&quot;city&quot;] = &quot;london&quot; print(user) for key, value in user.items(): print(key, &quot;=&quot;, value)" data-category="数据结构" data-kind="结构">
+              <div class="card-top">
+                <span class="badge badge--structure">结构</span>
+                <span class="card-cat">数据结构</span>
+              </div>
+              <h3>字典 dict</h3>
+              <p class="card-summary">键值对集合，通过键快速查找值。</p>
+              <pre class="card-code"><code>user = {&#34;name&#34;: &#34;Ada&#34;, &#34;age&#34;: 36}
+
+print(user[&#34;name&#34;])
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">dict</span><span class="tag">字典</span><span class="tag">键值对</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/set.html" data-search="集合 set {1, 2, 3} 数据结构 结构 set 哈希集合 set 集合 去重 交集 并集 无序、不重复的容器，适合去重和集合运算。 items = {1, 2, 3} 集合会自动去除重复元素，成员判断通常比列表更快。它支持并集、交集、差集等数学运算。 集合是无序的，不能通过索引访问。元素必须是可哈希的，因此列表不能直接放进集合。 numbers = [1, 2, 2, 3, 4, 4] unique = set(numbers) print(sorted(unique)) print(len(unique)) a = {1, 2, 3} b = {3, 4} print(sorted(a | b)) # 并集 print(sorted(a &amp; b)) # 交集 print(sorted(a - b)) # 差集" data-category="数据结构" data-kind="结构">
+              <div class="card-top">
+                <span class="badge badge--structure">结构</span>
+                <span class="card-cat">数据结构</span>
+              </div>
+              <h3>集合 set</h3>
+              <p class="card-summary">无序、不重复的容器，适合去重和集合运算。</p>
+              <pre class="card-code"><code>numbers = [1, 2, 2, 3, 4, 4]
+unique = set(numbers)
+
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">set</span><span class="tag">集合</span><span class="tag">去重</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/string.html" data-search="字符串常用操作 strip · split · join · replace 数据结构 结构 string 文本 str 字符串 str split join strip replace 字符串不可变，常用方法都会返回新字符串。 text.strip() · text.split(&quot;,&quot;) · &quot;-&quot;.join(items) 字符串是不可变序列，支持索引、切片和大量方法。调用 strip()、replace() 等方法不会修改原字符串，而是返回新字符串。 split() 按分隔符切分成列表，join() 则把字符串列表连接起来。处理文件或用户输入时，strip() 常用于去掉首尾空白。 text = &quot; python is fun &quot; print(text.strip()) print(text.strip().lower()) print(&quot;a,b,c&quot;.split(&quot;,&quot;)) print(&quot;-&quot;.join([&quot;2026&quot;, &quot;11&quot;, &quot;26&quot;])) print(&quot;hello&quot;.replace(&quot;l&quot;, &quot;l&quot;)) print(&quot;python&quot;.startswith(&quot;py&quot;))" data-category="数据结构" data-kind="结构">
+              <div class="card-top">
+                <span class="badge badge--structure">结构</span>
+                <span class="card-cat">数据结构</span>
+              </div>
+              <h3>字符串常用操作</h3>
+              <p class="card-summary">字符串不可变，常用方法都会返回新字符串。</p>
+              <pre class="card-code"><code>text = &#34;  Python is fun  &#34;
+
+print(text.strip())
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">字符串</span><span class="tag">str</span><span class="tag">split</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/slicing.html" data-search="切片 seq[start:stop:step] 数据结构 语法 slice slicing 子序列 切片 slice 索引 序列 用切片从序列中取子序列，范围是左闭右开。 seq[start:stop:step] 切片适用于列表、字符串、元组等序列。start 包含，stop 不包含，step 是步长。省略 start 表示从头开始，省略 stop 表示到末尾。 切片会创建新的浅拷贝，不会修改原序列。步长为负数时可以从后往前取。 numbers = [0, 1, 2, 3, 4, 5] print(numbers[1:4]) print(numbers[:3]) print(numbers[3:]) print(numbers[::2]) print(numbers[::-1]) text = &quot;python&quot; print(text[1:4])" data-category="数据结构" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">数据结构</span>
+              </div>
+              <h3>切片</h3>
+              <p class="card-summary">用切片从序列中取子序列，范围是左闭右开。</p>
+              <pre class="card-code"><code>numbers = [0, 1, 2, 3, 4, 5]
+
+print(numbers[1:4])
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">切片</span><span class="tag">slice</span><span class="tag">索引</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/list-methods.html" data-search="列表常用方法 append · extend · insert · remove · pop · sort 数据结构 函数 list methods 列表操作 list append extend pop sort 列表方法 掌握增删改查和排序，就能完成大多数列表操作。 items.append(value) · items.pop(index) append() 追加一个元素，extend() 展开另一个可迭代对象，insert() 在指定位置插入。remove() 按值删除，pop() 按索引删除并返回该元素。 sort() 原地排序并返回 none；sorted() 返回新列表。需要保留原顺序时使用 sorted()。 items = [&quot;b&quot;, &quot;a&quot;] items.append(&quot;c&quot;) items.extend([&quot;d&quot;, &quot;e&quot;]) items.insert(0, &quot;z&quot;) items.remove(&quot;b&quot;) last = items.pop() items.sort() print(items) print(last)" data-category="数据结构" data-kind="函数">
+              <div class="card-top">
+                <span class="badge badge--function">函数</span>
+                <span class="card-cat">数据结构</span>
+              </div>
+              <h3>列表常用方法</h3>
+              <p class="card-summary">掌握增删改查和排序，就能完成大多数列表操作。</p>
+              <pre class="card-code"><code>items = [&#34;b&#34;, &#34;a&#34;]
+items.append(&#34;c&#34;)
+items.extend([&#34;d&#34;, &#34;e&#34;])
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">list</span><span class="tag">append</span><span class="tag">extend</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/dict-methods.html" data-search="字典常用方法 get · keys · values · items · update 数据结构 函数 dict methods 字典操作 dict get items update 字典方法 安全取值、遍历和更新字典的常用方法。 data.get(key, default) · data.items() get() 在键不存在时返回 none 或指定的默认值，不会抛出 keyerror。keys()、values()、items() 返回可迭代的视图对象，适合遍历。 update() 批量更新键值，pop() 删除并返回指定键的值。 user = {&quot;name&quot;: &quot;ada&quot;, &quot;age&quot;: 36} print(user.get(&quot;name&quot;)) print(user.get(&quot;email&quot;, &quot;未填写&quot;)) print(list(user.keys())) print(list(user.values())) print(list(user.items())) user.update({&quot;age&quot;: 37, &quot;city&quot;: &quot;london&quot;}) print(user) print(user.pop(&quot;city&quot;))" data-category="数据结构" data-kind="函数">
+              <div class="card-top">
+                <span class="badge badge--function">函数</span>
+                <span class="card-cat">数据结构</span>
+              </div>
+              <h3>字典常用方法</h3>
+              <p class="card-summary">安全取值、遍历和更新字典的常用方法。</p>
+              <pre class="card-code"><code>user = {&#34;name&#34;: &#34;Ada&#34;, &#34;age&#34;: 36}
+
+print(user.get(&#34;name&#34;))
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">dict</span><span class="tag">get</span><span class="tag">items</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/list-comprehension.html" data-search="列表推导式 [表达式 for 项 in 可迭代对象 if 条件] 数据结构 示例 list comprehension 列表生成式 list comprehension 推导式 一行代码 用一行代码生成列表，替代简单的 for + append。 [表达式 for 项 in 可迭代对象 if 条件] 列表推导式会遍历可迭代对象，对每个元素计算表达式，把结果收集成一个新列表。加上 if 子句可以只保留满足条件的元素。 多层 for 的顺序与嵌套循环一致，先写外层循环，再写内层循环。 numbers = [1, 2, 3, 4, 5, 6] squares = [n * n for n in numbers] even_squares = [n * n for n in numbers if n % 2 == 0] print(squares) print(even_squares) matrix = [[1, 2], [3, 4]] flat = [n for row in matrix for n in row] print(flat)" data-category="数据结构" data-kind="示例">
+              <div class="card-top">
+                <span class="badge badge--example">示例</span>
+                <span class="card-cat">数据结构</span>
+              </div>
+              <h3>列表推导式</h3>
+              <p class="card-summary">用一行代码生成列表，替代简单的 for + append。</p>
+              <pre class="card-code"><code>numbers = [1, 2, 3, 4, 5, 6]
+
+squares = [n * n for n in numbers]
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">list</span><span class="tag">comprehension</span><span class="tag">推导式</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/dict-comprehension.html" data-search="字典推导式 {键: 值 for 项 in 可迭代对象} 数据结构 示例 dict comprehension 字典生成式 dict comprehension 字典推导式 从可迭代对象直接构造字典，并可同时筛选。 {键表达式: 值表达式 for 项 in 可迭代对象 if 条件} 字典推导式用花括号和冒号构造键值对。它适合把列表转换成字典，或对已有字典的键值做变换。 如果多个项生成同一个键，后面的值会覆盖前面的值。 words = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;] lengths = {word: len(word) for word in words} print(lengths) scores = {&quot;ada&quot;: 92, &quot;bob&quot;: 58, &quot;cara&quot;: 76} passed = {name: score for name, score in scores.items() if score &gt;= 60} print(passed) swapped = {score: name for name, score in scores.items()} print(swapped)" data-category="数据结构" data-kind="示例">
+              <div class="card-top">
+                <span class="badge badge--example">示例</span>
+                <span class="card-cat">数据结构</span>
+              </div>
+              <h3>字典推导式</h3>
+              <p class="card-summary">从可迭代对象直接构造字典，并可同时筛选。</p>
+              <pre class="card-code"><code>words = [&#34;apple&#34;, &#34;banana&#34;, &#34;cherry&#34;]
+lengths = {word: len(word) for word in words}
+print(lengths)
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">dict</span><span class="tag">comprehension</span><span class="tag">字典推导式</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/unpacking.html" data-search="序列解包 a, b = values / first, *rest = values 数据结构 语法 unpack 解构 星号表达式 解包 unpacking 星号 参数展开 把序列或字典中的元素一次赋给多个变量。 a, b = values · first, *rest = values · f(**data) 等号左边的变量数量与右边元素数量一致时，python 会自动解包。星号变量会收集剩余元素，得到列表。 在函数调用中，* 可以展开位置参数，** 可以展开关键字参数。 point = (3, 5) x, y = point print(x, y) first, *middle, last = [1, 2, 3, 4, 5] print(first) print(middle) print(last) def show(name, age): print(f&quot;{name} is {age}&quot;) person = {&quot;name&quot;: &quot;ada&quot;, &quot;age&quot;: 36} show(**person)" data-category="数据结构" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">数据结构</span>
+              </div>
+              <h3>序列解包</h3>
+              <p class="card-summary">把序列或字典中的元素一次赋给多个变量。</p>
+              <pre class="card-code"><code>point = (3, 5)
+x, y = point
+print(x, y)
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">解包</span><span class="tag">unpacking</span><span class="tag">星号</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/generator.html" data-search="生成器表达式 (表达式 for 项 in 可迭代对象) 数据结构 示例 generator expression 生成器 generator 生成器 惰性求值 内存 按需生成值，不一次性把所有结果放进内存。 (表达式 for 项 in 可迭代对象 if 条件) 把列表推导式的方括号换成圆括号，就得到生成器表达式。它不会立刻计算所有结果，而是在迭代时逐个产生值。 生成器只能遍历一次。适合处理大文件、大数据流，或把结果直接传给 sum()、max() 等函数。 squares = (n * n for n in range(1, 6)) print(next(squares)) print(next(squares)) print(list(squares)) print(sum(n * n for n in range(1, 6)))" data-category="数据结构" data-kind="示例">
+              <div class="card-top">
+                <span class="badge badge--example">示例</span>
+                <span class="card-cat">数据结构</span>
+              </div>
+              <h3>生成器表达式</h3>
+              <p class="card-summary">按需生成值，不一次性把所有结果放进内存。</p>
+              <pre class="card-code"><code>squares = (n * n for n in range(1, 6))
+
+print(next(squares))
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">generator</span><span class="tag">生成器</span><span class="tag">惰性求值</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/if-else.html" data-search="if / elif / else if condition: ... elif ... else: ... 控制流 语法 条件判断 分支 if else if elif else 条件 分支 根据条件选择执行不同的代码块。 if 条件: ... elif 另一个条件: ... else: ... if 后面的条件为真时执行对应代码块。否则依次检查 elif；全部不满足时执行 else。条件从上到下判断，命中一个分支后其余分支会被跳过。 python 用缩进表示代码块，通常使用 4 个空格。不要混用 tab 和空格。 score = 85 if score &gt;= 90: grade = &quot;a&quot; elif score &gt;= 80: grade = &quot;b&quot; elif score &gt;= 60: grade = &quot;c&quot; else: grade = &quot;d&quot; print(grade)" data-category="控制流" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">控制流</span>
+              </div>
+              <h3>if / elif / else</h3>
+              <p class="card-summary">根据条件选择执行不同的代码块。</p>
+              <pre class="card-code"><code>score = 85
+
+if score &gt;= 90:
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">if</span><span class="tag">elif</span><span class="tag">else</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/for-loop.html" data-search="for 循环 for 项 in 可迭代对象: 控制流 语法 for loop foreach 循环 for 循环 遍历 enumerate 遍历列表、字符串、字典、range 等可迭代对象。 for 项 in 可迭代对象: ... python 的 for 是 foreach 风格：直接取出可迭代对象中的元素，而不是像 c 那样维护计数器。 需要索引时使用 enumerate()；需要同时遍历多个序列时使用 zip()。 fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;] for fruit in fruits: print(fruit) for index, fruit in enumerate(fruits, start=1): print(index, fruit) for char in &quot;py&quot;: print(char)" data-category="控制流" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">控制流</span>
+              </div>
+              <h3>for 循环</h3>
+              <p class="card-summary">遍历列表、字符串、字典、range 等可迭代对象。</p>
+              <pre class="card-code"><code>fruits = [&#34;apple&#34;, &#34;banana&#34;, &#34;cherry&#34;]
+
+for fruit in fruits:
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">for</span><span class="tag">循环</span><span class="tag">遍历</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/while-loop.html" data-search="while 循环 while condition: ... 控制流 语法 while loop 条件循环 while 循环 死循环 条件为真时反复执行代码块，适合次数不确定的循环。 while 条件: ... while 在每次迭代前检查条件，为真就继续执行。条件一开始就是假时，循环体一次也不会执行。 使用 while 时要确保循环条件最终会变为假，否则会形成死循环。 count = 3 while count &gt; 0: print(count) count -= 1 print(&quot;发射！&quot;)" data-category="控制流" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">控制流</span>
+              </div>
+              <h3>while 循环</h3>
+              <p class="card-summary">条件为真时反复执行代码块，适合次数不确定的循环。</p>
+              <pre class="card-code"><code>count = 3
+
+while count &gt; 0:
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">while</span><span class="tag">循环</span><span class="tag">死循环</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/break-continue.html" data-search="break 与 continue 提前结束循环 / 跳过本次迭代 控制流 语法 跳出循环 跳过 break continue break continue 循环控制 break 立即退出循环，continue 直接进入下一次迭代。 break · continue break 会终止当前所在的最近一层循环，continue 会跳过本次循环剩余的语句，直接开始下一次判断。 在嵌套循环中，break 只退出内层循环；需要退出多层时可以使用标志变量、函数 return 或异常。 for number in range(1, 8): if number == 3: continue if number == 6: break print(number)" data-category="控制流" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">控制流</span>
+              </div>
+              <h3>break 与 continue</h3>
+              <p class="card-summary">break 立即退出循环，continue 直接进入下一次迭代。</p>
+              <pre class="card-code"><code>for number in range(1, 8):
+    if number == 3:
+        continue
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">break</span><span class="tag">continue</span><span class="tag">循环控制</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/ternary.html" data-search="条件表达式 a if condition else b 控制流 语法 ternary 三元运算 条件运算 三元表达式 条件表达式 ternary 在一行内根据条件选择两个值之一。 结果1 if 条件 else 结果2 条件表达式（也常叫三元表达式）会先计算条件，为真返回前面的值，否则返回后面的值。 它适合简单的二选一。分支逻辑复杂时，普通 if/else 更清楚。 age = 20 status = &quot;成年&quot; if age &gt;= 18 else &quot;未成年&quot; print(status) scores = [58, 92, 77] labels = [&quot;通过&quot; if s &gt;= 60 else &quot;不及格&quot; for s in scores] print(labels)" data-category="控制流" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">控制流</span>
+              </div>
+              <h3>条件表达式</h3>
+              <p class="card-summary">在一行内根据条件选择两个值之一。</p>
+              <pre class="card-code"><code>age = 20
+
+status = &#34;成年&#34; if age &gt;= 18 else &#34;未成年&#34;
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">三元表达式</span><span class="tag">条件表达式</span><span class="tag">ternary</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/match-case.html" data-search="match / case 模式匹配 match value: case pattern: 控制流 语法 pattern matching 模式匹配 switch match case 模式匹配 python 3.10 python 3.10+ 的结构化模式匹配，按值的形状分支。 match 值: case 模式: ... case _: ... match 会依次尝试 case 中的模式。模式可以匹配字面量、序列、字典结构，也可以绑定变量。下划线 _ 是通配模式，匹配任何值。 它比简单 switch 更强大，适合处理命令、消息或树形结构；普通范围判断仍然用 if/elif 更直接。 def describe(command): match command.split(): case [&quot;go&quot;, direction]: return f&quot;向 {direction} 前进&quot; case [&quot;look&quot;]: return &quot;观察四周&quot; case [&quot;pick&quot;, *items]: return f&quot;拾取: {&#x27;, &#x27;.join(items)}&quot; case _: return &quot;无法理解&quot; print(describe(&quot;go north&quot;)) print(describe(&quot;look&quot;)) print(describe(&quot;pick apple book&quot;)) print(describe(&quot;dance&quot;))" data-category="控制流" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">控制流</span>
+              </div>
+              <h3>match / case 模式匹配</h3>
+              <p class="card-summary">Python 3.10+ 的结构化模式匹配，按值的形状分支。</p>
+              <pre class="card-code"><code>def describe(command):
+    match command.split():
+        case [&#34;go&#34;, direction]:
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">match</span><span class="tag">case</span><span class="tag">模式匹配</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/def.html" data-search="定义函数 def name(parameters): ... 函数 函数 function 函数定义 方法 def 函数 参数 复用 把一段可复用的逻辑封装成有名字的函数。 def 函数名(参数): ... return 结果 def 用来定义函数。函数名后面是参数列表，冒号后是缩进的函数体。调用函数时把实际参数传进去，函数执行完后可以返回值。 函数让代码可以复用、测试和分层。一个函数最好只做一件事，名字用动词或动宾短语。 def greet(name): return f&quot;hello, {name}!&quot; message = greet(&quot;ada&quot;) print(message) print(greet(&quot;bob&quot;))" data-category="函数" data-kind="函数">
+              <div class="card-top">
+                <span class="badge badge--function">函数</span>
+                <span class="card-cat">函数</span>
+              </div>
+              <h3>定义函数</h3>
+              <p class="card-summary">把一段可复用的逻辑封装成有名字的函数。</p>
+              <pre class="card-code"><code>def greet(name):
+    return f&#34;Hello, {name}!&#34;
+
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">def</span><span class="tag">函数</span><span class="tag">参数</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/return.html" data-search="返回值 return value 函数 语法 return value 返回 return 返回值 函数 return 把结果交还给调用者，并立即结束函数。 return 值 return 后面的表达式会作为函数调用的结果。执行到 return 时函数立即结束，后面的代码不会运行。 函数没有显式 return，或只写了 return，返回值都是 none。返回多个值时，实际返回的是一个元组。 def divide(a, b): if b == 0: return none return a / b print(divide(10, 2)) print(divide(10, 0)) def show(): print(&quot;只打印，不返回值&quot;) result = show() print(result)" data-category="函数" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">函数</span>
+              </div>
+              <h3>返回值</h3>
+              <p class="card-summary">return 把结果交还给调用者，并立即结束函数。</p>
+              <pre class="card-code"><code>def divide(a, b):
+    if b == 0:
+        return None
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">return</span><span class="tag">返回值</span><span class="tag">函数</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/default-args.html" data-search="默认参数 def f(name, greeting=&quot;hello&quot;): 函数 函数 default argument 默认值 默认参数 default 参数 可变对象 给参数提供默认值，调用时可以省略。 def f(参数=默认值): ... 带默认值的参数在调用时可以不传。默认参数必须放在无默认值参数之后。 默认值在函数定义时求值一次。使用列表、字典等可变对象作为默认值，会在多次调用间共享同一个对象，通常应改用 none。 def greet(name, greeting=&quot;hello&quot;): return f&quot;{greeting}, {name}!&quot; print(greet(&quot;ada&quot;)) print(greet(&quot;ada&quot;, greeting=&quot;hi&quot;)) def add_item(item, items=none): if items is none: items = [] items.append(item) return items print(add_item(&quot;a&quot;)) print(add_item(&quot;b&quot;))" data-category="函数" data-kind="函数">
+              <div class="card-top">
+                <span class="badge badge--function">函数</span>
+                <span class="card-cat">函数</span>
+              </div>
+              <h3>默认参数</h3>
+              <p class="card-summary">给参数提供默认值，调用时可以省略。</p>
+              <pre class="card-code"><code>def greet(name, greeting=&#34;Hello&#34;):
+    return f&#34;{greeting}, {name}!&#34;
+
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">默认参数</span><span class="tag">default</span><span class="tag">参数</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/args-kwargs.html" data-search="*args 与 **kwargs def f(*args, **kwargs): 函数 函数 varargs kwargs 可变参数 args kwargs 可变参数 星号 接收任意数量的位置参数和关键字参数。 def f(*args, **kwargs): ... *args 把多余的位置参数收集成元组，**kwargs 把多余的关键字参数收集成字典。名字可以改，但星号数量不能变。 在调用函数时，* 和 ** 也可以反过来展开序列和字典。 def show(*args, **kwargs): print(&quot;位置参数:&quot;, args) print(&quot;关键字参数:&quot;, kwargs) show(1, 2, 3, name=&quot;ada&quot;, age=36) def add_all(*numbers): return sum(numbers) print(add_all(1, 2, 3, 4))" data-category="函数" data-kind="函数">
+              <div class="card-top">
+                <span class="badge badge--function">函数</span>
+                <span class="card-cat">函数</span>
+              </div>
+              <h3>*args 与 **kwargs</h3>
+              <p class="card-summary">接收任意数量的位置参数和关键字参数。</p>
+              <pre class="card-code"><code>def show(*args, **kwargs):
+    print(&#34;位置参数:&#34;, args)
+    print(&#34;关键字参数:&#34;, kwargs)
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">args</span><span class="tag">kwargs</span><span class="tag">可变参数</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/lambda.html" data-search="lambda 匿名函数 lambda x: x * 2 函数 函数 anonymous function 匿名函数 lambda 匿名函数 key 回调 用一行定义一个没有名字的小函数。 lambda 参数: 表达式 lambda 只能包含一个表达式，表达式的结果就是返回值，不需要写 return。它通常作为 key、回调或短小的转换函数直接传给其他函数。 复杂逻辑应该使用 def。把 lambda 赋值给变量也不符合 pep 8 的风格，直接写 def 更清楚。 numbers = [3, 1, 2] print(sorted(numbers, key=lambda n: -n)) print((lambda a, b: a + b)(2, 3)) pairs = [(&quot;b&quot;, 2), (&quot;a&quot;, 1)] pairs.sort(key=lambda pair: pair[0]) print(pairs)" data-category="函数" data-kind="函数">
+              <div class="card-top">
+                <span class="badge badge--function">函数</span>
+                <span class="card-cat">函数</span>
+              </div>
+              <h3>lambda 匿名函数</h3>
+              <p class="card-summary">用一行定义一个没有名字的小函数。</p>
+              <pre class="card-code"><code>numbers = [3, 1, 2]
+
+print(sorted(numbers, key=lambda n: -n))
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">lambda</span><span class="tag">匿名函数</span><span class="tag">key</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/scope.html" data-search="作用域 local · enclosing · global · built-in 函数 语法 scope 变量作用域 全局变量 作用域 global nonlocal legb 变量在哪里可见，由 legb 规则决定。 global 变量名 · nonlocal 变量名 python 查找变量时按 legb 顺序：local（局部）、enclosing（外层函数）、global（模块全局）、built-in（内置）。 在函数内部给变量赋值会创建局部变量。要修改全局变量需声明 global；要修改外层函数变量需声明 nonlocal。 count = 0 def increment(): global count count += 1 increment() increment() print(count) def outer(): value = 1 def inner(): nonlocal value value += 1 return value return inner() print(outer())" data-category="函数" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">函数</span>
+              </div>
+              <h3>作用域</h3>
+              <p class="card-summary">变量在哪里可见，由 LEGB 规则决定。</p>
+              <pre class="card-code"><code>count = 0
+
+def increment():
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">作用域</span><span class="tag">global</span><span class="tag">nonlocal</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/closure.html" data-search="闭包 内部函数记住外部函数的变量 函数 示例 closure 函数工厂 闭包 closure nonlocal 状态 返回的函数可以保留外层函数的状态。 def outer(): value = ... def inner(): ... return inner 内部函数引用了外部函数的变量，并且外部函数返回了内部函数，就形成了闭包。即使外部函数已经执行结束，内部函数仍然可以访问那些变量。 闭包常用于计数器、配置好的函数和装饰器。修改外层变量时需要 nonlocal。 def make_counter(): count = 0 def counter(): nonlocal count count += 1 return count return counter next_id = make_counter() print(next_id()) print(next_id()) print(next_id())" data-category="函数" data-kind="示例">
+              <div class="card-top">
+                <span class="badge badge--example">示例</span>
+                <span class="card-cat">函数</span>
+              </div>
+              <h3>闭包</h3>
+              <p class="card-summary">返回的函数可以保留外层函数的状态。</p>
+              <pre class="card-code"><code>def make_counter():
+    count = 0
+
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">闭包</span><span class="tag">closure</span><span class="tag">nonlocal</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/decorator.html" data-search="装饰器 @decorator 函数 示例 decorator @ 函数包装 装饰器 decorator wraps 闭包 在不修改原函数的情况下，为函数增加额外行为。 @decorator def function(): ... 装饰器本质上是一个接收函数并返回新函数的可调用对象。@decorator 只是把 func = decorator(func) 写得更简洁。 常见用途包括日志、计时、缓存、权限检查和重试。使用 functools.wraps 可以保留原函数的名称和文档。 import functools def log_calls(func): @functools.wraps(func) def wrapper(*args, **kwargs): print(f&quot;调用 {func.__name__}&quot;) return func(*args, **kwargs) return wrapper @log_calls def add(a, b): return a + b print(add(2, 3))" data-category="函数" data-kind="示例">
+              <div class="card-top">
+                <span class="badge badge--example">示例</span>
+                <span class="card-cat">函数</span>
+              </div>
+              <h3>装饰器</h3>
+              <p class="card-summary">在不修改原函数的情况下，为函数增加额外行为。</p>
+              <pre class="card-code"><code>import functools
+
+def log_calls(func):
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">装饰器</span><span class="tag">decorator</span><span class="tag">wraps</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/recursion.html" data-search="递归 函数调用自身 函数 示例 recursive 递归函数 递归 recursion 终止条件 树 把大问题拆成同类型的更小问题，直到到达终止条件。 def f(n): if 终止条件: return ... return f(更小的 n) 递归函数必须有一个终止条件（base case），否则会无限调用自己，最终触发 recursionerror。 递归适合处理树、嵌套结构和分治问题；线性重复计算通常用循环更简单、更省内存。 def factorial(n): if n &lt;= 1: return 1 return n * factorial(n - 1) print(factorial(5)) def walk(node): print(node[&quot;name&quot;]) for child in node.get(&quot;children&quot;, []): walk(child) tree = {&quot;name&quot;: &quot;root&quot;, &quot;children&quot;: [{&quot;name&quot;: &quot;a&quot;}, {&quot;name&quot;: &quot;b&quot;}]} walk(tree)" data-category="函数" data-kind="示例">
+              <div class="card-top">
+                <span class="badge badge--example">示例</span>
+                <span class="card-cat">函数</span>
+              </div>
+              <h3>递归</h3>
+              <p class="card-summary">把大问题拆成同类型的更小问题，直到到达终止条件。</p>
+              <pre class="card-code"><code>def factorial(n):
+    if n &lt;= 1:
+        return 1
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">递归</span><span class="tag">recursion</span><span class="tag">终止条件</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/type-hints.html" data-search="类型注解 def f(name: str) -&gt; str: 函数 语法 type hints typing 注解 类型注解 type hints mypy typing 给参数和返回值加类型提示，提高可读性并支持静态检查。 def f(name: str, age: int = 0) -&gt; str: ... 类型注解写在参数名后面和 -&gt; 后面。python 运行时不会强制检查类型，但编辑器、mypy、pyright 等工具可以据此发现错误。 python 3.9+ 可以直接写 list[int]、dict[str, int]；python 3.10+ 可以用 str | none 表示可选类型。 def greet(name: str, times: int = 1) -&gt; str: return f&quot;hello, {name}! &quot; * times print(greet(&quot;ada&quot;, 2)) numbers: list[int] = [1, 2, 3] scores: dict[str, int] = {&quot;ada&quot;: 92} print(numbers, scores)" data-category="函数" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">函数</span>
+              </div>
+              <h3>类型注解</h3>
+              <p class="card-summary">给参数和返回值加类型提示，提高可读性并支持静态检查。</p>
+              <pre class="card-code"><code>def greet(name: str, times: int = 1) -&gt; str:
+    return f&#34;Hello, {name}! &#34; * times
+
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">类型注解</span><span class="tag">type hints</span><span class="tag">mypy</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/class.html" data-search="类与对象 class dog: ... 面向对象 结构 class object 面向对象 oop class 类 对象 self 属性 方法 类描述一类对象的属性和行为，对象是类的实例。 class 类名: def __init__(self, ...): ... class 定义一个类。类里可以放属性（数据）和方法（函数）。创建对象时，python 会调用 __init__ 初始化实例。 实例方法的第一个参数是 self，指向当前对象。通过 self 可以访问和修改实例属性。 class dog: species = &quot;canis familiaris&quot; def __init__(self, name, age): self.name = name self.age = age def bark(self): return f&quot;{self.name} 汪汪叫&quot; dog = dog(&quot;旺财&quot;, 3) print(dog.name) print(dog.bark()) print(dog.species)" data-category="面向对象" data-kind="结构">
+              <div class="card-top">
+                <span class="badge badge--structure">结构</span>
+                <span class="card-cat">面向对象</span>
+              </div>
+              <h3>类与对象</h3>
+              <p class="card-summary">类描述一类对象的属性和行为，对象是类的实例。</p>
+              <pre class="card-code"><code>class Dog:
+    species = &#34;Canis familiaris&#34;
+
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">class</span><span class="tag">类</span><span class="tag">对象</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/init.html" data-search="__init__ 构造方法 def __init__(self, ...): 面向对象 函数 constructor 构造函数 初始化 __init__ 构造方法 初始化 self 创建对象时自动调用，用来初始化实例属性。 def __init__(self, 参数): self.属性 = 值 __init__ 在实例创建后自动执行，负责把对象初始化到可用状态。它不应该返回任何值，返回值必须是 none。 初始化参数可以带默认值，也可以在方法里校验，不合法时抛出异常。 class bankaccount: def __init__(self, owner, balance=0): self.owner = owner self.balance = balance def deposit(self, amount): if amount &lt;= 0: raise valueerror(&quot;金额必须大于 0&quot;) self.balance += amount return self.balance account = bankaccount(&quot;ada&quot;, 100) print(account.deposit(50)) print(account.balance)" data-category="面向对象" data-kind="函数">
+              <div class="card-top">
+                <span class="badge badge--function">函数</span>
+                <span class="card-cat">面向对象</span>
+              </div>
+              <h3>__init__ 构造方法</h3>
+              <p class="card-summary">创建对象时自动调用，用来初始化实例属性。</p>
+              <pre class="card-code"><code>class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">__init__</span><span class="tag">构造方法</span><span class="tag">初始化</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/inheritance.html" data-search="继承 class child(parent): 面向对象 结构 inherit 父类 子类 多态 继承 inheritance super 多态 子类复用父类的属性和方法，并可以重写或扩展。 class 子类(父类): ... 子类在类名后的括号里写父类，就继承了父类的属性和方法。子类可以重写同名方法，也可以用 super() 调用父类实现。 继承表达“is-a”关系。若两个对象只是组合使用，优先用组合而不是继承。 class animal: def __init__(self, name): self.name = name def speak(self): return &quot;...&quot; class dog(animal): def speak(self): return f&quot;{self.name}: 汪汪&quot; class cat(animal): def speak(self): return f&quot;{self.name}: 喵喵&quot; for animal in [dog(&quot;旺财&quot;), cat(&quot;咪咪&quot;)]: print(animal.speak())" data-category="面向对象" data-kind="结构">
+              <div class="card-top">
+                <span class="badge badge--structure">结构</span>
+                <span class="card-cat">面向对象</span>
+              </div>
+              <h3>继承</h3>
+              <p class="card-summary">子类复用父类的属性和方法，并可以重写或扩展。</p>
+              <pre class="card-code"><code>class Animal:
+    def __init__(self, name):
+        self.name = name
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">继承</span><span class="tag">inheritance</span><span class="tag">super</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/dataclass.html" data-search="dataclass @dataclass 面向对象 示例 data class 数据类 dataclass 数据类 field python 3.7 自动生成 __init__、__repr__、__eq__ 的数据类。 @dataclass class data: 字段: 类型 @dataclass 适合主要用来保存数据的类。它会根据字段注解自动生成初始化方法、可读的打印形式和相等比较。 可变默认值必须使用 field(default_factory=...)，否则所有实例会共享同一个列表或字典。 from dataclasses import dataclass, field @dataclass class task: title: str done: bool = false tags: list[str] = field(default_factory=list) def finish(self): self.done = true task = task(&quot;写周报&quot;) task.tags.append(&quot;工作&quot;) task.finish() print(task)" data-category="面向对象" data-kind="示例">
+              <div class="card-top">
+                <span class="badge badge--example">示例</span>
+                <span class="card-cat">面向对象</span>
+              </div>
+              <h3>dataclass</h3>
+              <p class="card-summary">自动生成 __init__、__repr__、__eq__ 的数据类。</p>
+              <pre class="card-code"><code>from dataclasses import dataclass, field
+
+@dataclass
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">dataclass</span><span class="tag">数据类</span><span class="tag">field</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/dunder.html" data-search="魔术方法 __str__ · __len__ · __getitem__ 面向对象 结构 magic methods 双下划线方法 特殊方法 魔术方法 dunder __str__ __len__ __getitem__ 用双下划线方法让自定义对象支持内置操作。 def __len__(self): ... 魔术方法（dunder methods）以双下划线开头和结尾，python 在特定操作时会自动调用它们。例如 len(obj) 会调用 __len__，obj[key] 会调用 __getitem__。 实现这些方法可以让自定义对象像内置容器一样工作，但不要为了炫技而实现不需要的协议。 class playlist: def __init__(self, songs): self.songs = list(songs) def __len__(self): return len(self.songs) def __getitem__(self, index): return self.songs[index] def __str__(self): return f&quot;playlist({len(self)} 首)&quot; playlist = playlist([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]) print(len(playlist)) print(playlist[1]) print(playlist)" data-category="面向对象" data-kind="结构">
+              <div class="card-top">
+                <span class="badge badge--structure">结构</span>
+                <span class="card-cat">面向对象</span>
+              </div>
+              <h3>魔术方法</h3>
+              <p class="card-summary">用双下划线方法让自定义对象支持内置操作。</p>
+              <pre class="card-code"><code>class Playlist:
+    def __init__(self, songs):
+        self.songs = list(songs)
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">魔术方法</span><span class="tag">dunder</span><span class="tag">__str__</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/try-except.html" data-search="try / except 捕获并处理异常 异常处理 语法 exception try except 错误处理 try except 异常 valueerror 把可能出错的代码放进 try，用 except 处理指定异常。 try: ... except 异常类型 as error: ... try 中的代码抛出异常时，python 会跳过剩余部分，寻找匹配的 except 分支。捕获后程序可以继续运行。 尽量捕获具体的异常类型，例如 valueerror、filenotfounderror。裸 except 会连 keyboardinterrupt 之类的问题一起吞掉，难以排查。 try: number = int(&quot;abc&quot;) except valueerror as error: print(&quot;转换失败:&quot;, error) try: result = 10 / 0 except zerodivisionerror: print(&quot;不能除以 0&quot;)" data-category="异常处理" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">异常处理</span>
+              </div>
+              <h3>try / except</h3>
+              <p class="card-summary">把可能出错的代码放进 try，用 except 处理指定异常。</p>
+              <pre class="card-code"><code>try:
+    number = int(&#34;abc&#34;)
+except ValueError as error:
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">try</span><span class="tag">except</span><span class="tag">异常</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/else-finally.html" data-search="else 与 finally try / except / else / finally 异常处理 语法 try else finally finally else finally 异常 资源释放 else 只在没有异常时执行，finally 无论成败都会执行。 try: ... except ...: ... else: ... finally: ... else 放在所有 except 之后，只有 try 中没有异常时才执行，适合放“成功后的后续操作”。 finally 无论是否发生异常都会执行，常用于释放资源、关闭连接或写日志。 def parse(text): try: number = int(text) except valueerror: print(&quot;输入不是整数&quot;) else: print(&quot;转换成功:&quot;, number) finally: print(&quot;解析结束&quot;) parse(&quot;42&quot;) parse(&quot;abc&quot;)" data-category="异常处理" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">异常处理</span>
+              </div>
+              <h3>else 与 finally</h3>
+              <p class="card-summary">else 只在没有异常时执行，finally 无论成败都会执行。</p>
+              <pre class="card-code"><code>def parse(text):
+    try:
+        number = int(text)
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">else</span><span class="tag">finally</span><span class="tag">异常</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/raise.html" data-search="抛出异常 raise valueerror(&quot;...&quot;) 异常处理 语法 throw 主动异常 错误 raise 抛出异常 valueerror typeerror 用 raise 主动报告错误，让调用方决定怎么处理。 raise 异常类型(&quot;错误信息&quot;) 当函数收到不合法的参数或进入不可能的状态时，可以用 raise 立即失败，避免错误数据继续传播。 异常信息应说明出了什么问题。需要保留原始异常链时使用 raise newerror(...) from error。 def set_age(age): if not isinstance(age, int): raise typeerror(&quot;age 必须是整数&quot;) if age &lt; 0: raise valueerror(&quot;age 不能为负数&quot;) return age try: set_age(-1) except valueerror as error: print(&quot;错误:&quot;, error)" data-category="异常处理" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">异常处理</span>
+              </div>
+              <h3>抛出异常</h3>
+              <p class="card-summary">用 raise 主动报告错误，让调用方决定怎么处理。</p>
+              <pre class="card-code"><code>def set_age(age):
+    if not isinstance(age, int):
+        raise TypeError(&#34;age 必须是整数&#34;)
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">raise</span><span class="tag">抛出异常</span><span class="tag">ValueError</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/custom-exception.html" data-search="自定义异常 class myerror(exception): ... 异常处理 示例 custom exception 异常类 自定义异常 exception 业务错误 为业务错误定义专门的异常类型，便于精确捕获。 class 错误名(exception): ... 自定义异常通常继承 exception。类名以 error 结尾，方便调用方区分业务错误和系统错误。 可以在异常对象里携带额外数据，例如错误码、余额或字段名，让上层处理更有依据。 class insufficientbalanceerror(exception): &quot;&quot;&quot;余额不足时抛出。&quot;&quot;&quot; def withdraw(balance, amount): if amount &gt; balance: raise insufficientbalanceerror( f&quot;余额 {balance}，无法取出 {amount}&quot; ) return balance - amount try: withdraw(100, 150) except insufficientbalanceerror as error: print(error)" data-category="异常处理" data-kind="示例">
+              <div class="card-top">
+                <span class="badge badge--example">示例</span>
+                <span class="card-cat">异常处理</span>
+              </div>
+              <h3>自定义异常</h3>
+              <p class="card-summary">为业务错误定义专门的异常类型，便于精确捕获。</p>
+              <pre class="card-code"><code>class InsufficientBalanceError(Exception):
+    &#34;&#34;&#34;余额不足时抛出。&#34;&#34;&#34;
+
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">自定义异常</span><span class="tag">Exception</span><span class="tag">业务错误</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/open-file.html" data-search="with open 文件读写 with open(path, mode, encoding=&quot;utf-8&quot;) as f: 文件与模块 示例 file io 文件读写 open 文件 open with encoding 读写 用 with 打开文件，离开代码块时自动关闭。 with open(&quot;file.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as file: ... open() 的第二个参数是模式：r 读取、w 覆盖写入、a 追加、x 仅在文件不存在时创建。处理文本时建议显式指定 encoding=&quot;utf-8&quot;。 with 语句会在代码块结束时自动关闭文件，即使中途发生异常也不会泄漏文件句柄。 \ from pathlib import path path = path(&quot;notes.txt&quot;) with path.open(&quot;w&quot;, encoding=&quot;utf-8&quot;) as file: file.write(&quot;第一行\n&quot;) file.write(&quot;第二行\n&quot;) with path.open(&quot;r&quot;, encoding=&quot;utf-8&quot;) as file: for line in file: print(line.rstrip())" data-category="文件与模块" data-kind="示例">
+              <div class="card-top">
+                <span class="badge badge--example">示例</span>
+                <span class="card-cat">文件与模块</span>
+              </div>
+              <h3>with open 文件读写</h3>
+              <p class="card-summary">用 with 打开文件，离开代码块时自动关闭。</p>
+              <pre class="card-code"><code>\
+from pathlib import Path
+
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">文件</span><span class="tag">open</span><span class="tag">with</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/json.html" data-search="json 读写 json.dumps / json.loads 文件与模块 示例 json dumps loads 序列化 json 序列化 文件 ensure_ascii 用标准库 json 在 python 对象和 json 文本之间转换。 json.dumps(obj) · json.loads(text) json.dumps() 把 python 对象编码成 json 字符串，json.loads() 把 json 字符串解析回 python 对象。带 s 的版本处理字符串，不带 s 的 dump/load 处理文件对象。 json 的键必须是字符串，支持的对象是字典、列表、字符串、数字、布尔值和 null。 import json from pathlib import path data = {&quot;name&quot;: &quot;ada&quot;, &quot;skills&quot;: [&quot;python&quot;, &quot;sql&quot;], &quot;active&quot;: true} path = path(&quot;user.json&quot;) path.write_text( json.dumps(data, ensure_ascii=false, indent=2), encoding=&quot;utf-8&quot;, ) loaded = json.loads(path.read_text(encoding=&quot;utf-8&quot;)) print(loaded[&quot;name&quot;]) print(loaded[&quot;skills&quot;])" data-category="文件与模块" data-kind="示例">
+              <div class="card-top">
+                <span class="badge badge--example">示例</span>
+                <span class="card-cat">文件与模块</span>
+              </div>
+              <h3>JSON 读写</h3>
+              <p class="card-summary">用标准库 json 在 Python 对象和 JSON 文本之间转换。</p>
+              <pre class="card-code"><code>import json
+from pathlib import Path
+
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">json</span><span class="tag">序列化</span><span class="tag">文件</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/pathlib.html" data-search="pathlib 路径操作 from pathlib import path 文件与模块 示例 path 路径操作 os.path pathlib path 路径 文件 目录 用面向对象的方式拼接、检查和操作文件路径。 path(&quot;dir&quot;) / &quot;file.txt&quot; path 把路径封装成对象，用 / 运算符拼接子路径，跨平台且不需要手动处理斜杠。 它提供 exists()、mkdir()、glob()、read_text()、write_text() 等常用方法，比传统的 os.path 字符串操作更直观。 from pathlib import path base = path(&quot;data&quot;) base.mkdir(exist_ok=true) file = base / &quot;demo.txt&quot; file.write_text(&quot;hello&quot;, encoding=&quot;utf-8&quot;) print(file.exists()) print(file.suffix) print(file.stem) print(file.read_text(encoding=&quot;utf-8&quot;)) for path in base.iterdir(): print(path.name)" data-category="文件与模块" data-kind="示例">
+              <div class="card-top">
+                <span class="badge badge--example">示例</span>
+                <span class="card-cat">文件与模块</span>
+              </div>
+              <h3>pathlib 路径操作</h3>
+              <p class="card-summary">用面向对象的方式拼接、检查和操作文件路径。</p>
+              <pre class="card-code"><code>from pathlib import Path
+
+base = Path(&#34;data&#34;)
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">pathlib</span><span class="tag">Path</span><span class="tag">路径</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/import.html" data-search="import 导入 import module / from module import name 文件与模块 语法 module 导入 包 import 模块 标准库 from as 把标准库、第三方包或自己写的模块引入当前文件。 import 模块 from 模块 import 名称 import 模块 as 别名 import 会执行模块顶层代码，并把模块对象绑定到当前命名空间。from ... import ... 直接导入模块中的名称。 标准库随 python 一起安装，不需要 pip。第三方包需要用 pip 安装到当前虚拟环境。 import math from datetime import date from collections import counter import json as json_module print(math.sqrt(16)) print(date(2026, 11, 26)) print(counter(&quot;hello&quot;).most_common(2)) print(json_module.dumps({&quot;ok&quot;: true}))" data-category="文件与模块" data-kind="语法">
+              <div class="card-top">
+                <span class="badge badge--syntax">语法</span>
+                <span class="card-cat">文件与模块</span>
+              </div>
+              <h3>import 导入</h3>
+              <p class="card-summary">把标准库、第三方包或自己写的模块引入当前文件。</p>
+              <pre class="card-code"><code>import math
+from datetime import date
+from collections import Counter
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">import</span><span class="tag">模块</span><span class="tag">标准库</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/main-guard.html" data-search="if __name__ == &quot;__main__&quot; 脚本入口判断 文件与模块 结构 main guard 脚本入口 __name__ __main__ 入口 脚本 模块 让文件既能直接运行，也能被其他模块安全导入。 if __name__ == &quot;__main__&quot;: main() 直接运行文件时，python 会把 __name__ 设为 &quot;__main__&quot;；被其他文件 import 时，__name__ 是模块名。 把主逻辑放进 main()，再用这个判断调用，可以避免导入模块时意外执行程序。 def main(): print(&quot;程序开始运行&quot;) if __name__ == &quot;__main__&quot;: main()" data-category="文件与模块" data-kind="结构">
+              <div class="card-top">
+                <span class="badge badge--structure">结构</span>
+                <span class="card-cat">文件与模块</span>
+              </div>
+              <h3>if __name__ == &#34;__main__&#34;</h3>
+              <p class="card-summary">让文件既能直接运行，也能被其他模块安全导入。</p>
+              <pre class="card-code"><code>def main():
+    print(&#34;程序开始运行&#34;)
+
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">__main__</span><span class="tag">入口</span><span class="tag">脚本</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/print.html" data-search="print() / input() 输出到控制台 / 读取一行输入 内置函数 函数 输出 输入 console print input 输出 输入 控制台 最基础的程序输入输出方式，适合脚本和命令行工具。 print(*objects, sep=&quot; &quot;, end=&quot;\n&quot;) · input(prompt) print() 把值转换成文本输出到控制台，可以用 sep 指定分隔符、end 指定结尾。input() 显示提示并读取一行，返回值永远是字符串。 从 input() 拿到数字后，需要用 int() 或 float() 转换；转换前最好校验输入。 print(&quot;hello&quot;) print(&quot;a&quot;, &quot;b&quot;, sep=&quot;-&quot;) print(&quot;没有换行&quot;, end=&quot; &quot;) print(&quot;继续&quot;) name = input(&quot;请输入名字：&quot;) print(&quot;你好，&quot;, name)" data-category="内置函数" data-kind="函数">
+              <div class="card-top">
+                <span class="badge badge--function">函数</span>
+                <span class="card-cat">内置函数</span>
+              </div>
+              <h3>print() / input()</h3>
+              <p class="card-summary">最基础的程序输入输出方式，适合脚本和命令行工具。</p>
+              <pre class="card-code"><code>print(&#34;Hello&#34;)
+print(&#34;a&#34;, &#34;b&#34;, sep=&#34;-&#34;)
+print(&#34;没有换行&#34;, end=&#34; &#34;)
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">print</span><span class="tag">input</span><span class="tag">输出</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/len.html" data-search="len() 返回长度或元素个数 内置函数 函数 length 长度 len 长度 内置函数 获取字符串、列表、字典、集合等对象的长度。 len(obj) len() 返回对象的元素个数：字符串返回字符数，列表返回元素个数，字典返回键值对数量，集合返回不重复元素个数。 对象需要实现 __len__ 方法。对内置容器来说，len() 通常是常数时间。 print(len(&quot;python&quot;)) print(len([1, 2, 3])) print(len({&quot;a&quot;: 1, &quot;b&quot;: 2})) print(len({1, 2, 2}))" data-category="内置函数" data-kind="函数">
+              <div class="card-top">
+                <span class="badge badge--function">函数</span>
+                <span class="card-cat">内置函数</span>
+              </div>
+              <h3>len()</h3>
+              <p class="card-summary">获取字符串、列表、字典、集合等对象的长度。</p>
+              <pre class="card-code"><code>print(len(&#34;Python&#34;))
+print(len([1, 2, 3]))
+print(len({&#34;a&#34;: 1, &#34;b&#34;: 2}))
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">len</span><span class="tag">长度</span><span class="tag">内置函数</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/sum-min-max.html" data-search="sum / min / max 求和、最小值、最大值 内置函数 函数 sum min max 求和 sum min max 求和 最值 对一组值求和，或按指定规则找最小值和最大值。 sum(iterable, start=0) · min(iterable, key=...) · max(iterable, key=...) sum() 对数字序列求和，可以指定起始值。min() 和 max() 返回序列中的最小值和最大值。 它们都接受 key 参数，用函数计算比较依据。例如按字符串长度找最短单词。 numbers = [4, 1, 9, 3] print(sum(numbers)) print(min(numbers)) print(max(numbers)) print(sum(numbers, start=10)) words = [&quot;apple&quot;, &quot;fig&quot;, &quot;banana&quot;] print(min(words, key=len)) print(max(words, key=len))" data-category="内置函数" data-kind="函数">
+              <div class="card-top">
+                <span class="badge badge--function">函数</span>
+                <span class="card-cat">内置函数</span>
+              </div>
+              <h3>sum / min / max</h3>
+              <p class="card-summary">对一组值求和，或按指定规则找最小值和最大值。</p>
+              <pre class="card-code"><code>numbers = [4, 1, 9, 3]
+
+print(sum(numbers))
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">sum</span><span class="tag">min</span><span class="tag">max</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/sorted.html" data-search="sorted() 返回排序后的新列表 内置函数 函数 sort 排序 sorted 排序 key reverse 对任意可迭代对象排序，支持 key 和 reverse。 sorted(iterable, key=none, reverse=false) sorted() 返回一个新列表，不修改原对象。列表自己的 sort() 方法则会原地排序。 key 接收一个函数，用它的返回值作为排序依据。排序是稳定的：相同 key 的元素保持原相对顺序。 numbers = [3, 1, 4, 1, 5] print(sorted(numbers)) print(sorted(numbers, reverse=true)) print(numbers) people = [{&quot;name&quot;: &quot;ada&quot;, &quot;age&quot;: 36}, {&quot;name&quot;: &quot;bob&quot;, &quot;age&quot;: 28}] by_age = sorted(people, key=lambda person: person[&quot;age&quot;]) print([person[&quot;name&quot;] for person in by_age])" data-category="内置函数" data-kind="函数">
+              <div class="card-top">
+                <span class="badge badge--function">函数</span>
+                <span class="card-cat">内置函数</span>
+              </div>
+              <h3>sorted()</h3>
+              <p class="card-summary">对任意可迭代对象排序，支持 key 和 reverse。</p>
+              <pre class="card-code"><code>numbers = [3, 1, 4, 1, 5]
+print(sorted(numbers))
+print(sorted(numbers, reverse=True))
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">sorted</span><span class="tag">排序</span><span class="tag">key</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/enumerate.html" data-search="enumerate() 同时获得索引和元素 内置函数 函数 枚举 索引遍历 enumerate 索引 遍历 for 遍历序列时同时拿到位置索引和元素，避免 range(len())。 enumerate(iterable, start=0) enumerate() 返回一个迭代器，每次产生 (索引, 元素) 元组。默认索引从 0 开始，可以用 start 调整。 它比 for i in range(len(items)) 更清晰，也更适合任意可迭代对象。 fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;] for index, fruit in enumerate(fruits): print(index, fruit) for index, fruit in enumerate(fruits, start=1): print(f&quot;{index}. {fruit}&quot;)" data-category="内置函数" data-kind="函数">
+              <div class="card-top">
+                <span class="badge badge--function">函数</span>
+                <span class="card-cat">内置函数</span>
+              </div>
+              <h3>enumerate()</h3>
+              <p class="card-summary">遍历序列时同时拿到位置索引和元素，避免 range(len())。</p>
+              <pre class="card-code"><code>fruits = [&#34;apple&#34;, &#34;banana&#34;, &#34;cherry&#34;]
+
+for index, fruit in enumerate(fruits):
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">enumerate</span><span class="tag">索引</span><span class="tag">遍历</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/zip.html" data-search="zip() 并行遍历多个序列 内置函数 函数 压缩 并行遍历 zip 配对 并行遍历 dict 把多个可迭代对象的元素按位置配对。 zip(iterable1, iterable2, ...) zip() 每次从每个序列各取一个元素，组成元组。最短的序列耗尽时停止。 它适合同时遍历姓名和分数、键和值等成对数据。python 3.10+ 可以加 strict=true，长度不一致时直接报错。 names = [&quot;ada&quot;, &quot;bob&quot;, &quot;cara&quot;] scores = [92, 58, 76] for name, score in zip(names, scores): print(name, score) print(list(zip(names, scores)))" data-category="内置函数" data-kind="函数">
+              <div class="card-top">
+                <span class="badge badge--function">函数</span>
+                <span class="card-cat">内置函数</span>
+              </div>
+              <h3>zip()</h3>
+              <p class="card-summary">把多个可迭代对象的元素按位置配对。</p>
+              <pre class="card-code"><code>names = [&#34;Ada&#34;, &#34;Bob&#34;, &#34;Cara&#34;]
+scores = [92, 58, 76]
+
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">zip</span><span class="tag">配对</span><span class="tag">并行遍历</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/range.html" data-search="range() 生成整数序列 内置函数 函数 区间 序列 range 整数序列 循环 步长 生成左闭右开的整数序列，常用于固定次数循环。 range(stop) · range(start, stop) · range(start, stop, step) range() 产生从 start 开始、到 stop 之前结束的整数。只传一个参数时，默认从 0 开始。 range 返回的是惰性序列对象，不会一次性生成所有数字；需要列表时用 list(range(...))。 print(list(range(5))) print(list(range(2, 8))) print(list(range(0, 10, 2))) print(list(range(5, 0, -1)))" data-category="内置函数" data-kind="函数">
+              <div class="card-top">
+                <span class="badge badge--function">函数</span>
+                <span class="card-cat">内置函数</span>
+              </div>
+              <h3>range()</h3>
+              <p class="card-summary">生成左闭右开的整数序列，常用于固定次数循环。</p>
+              <pre class="card-code"><code>print(list(range(5)))
+print(list(range(2, 8)))
+print(list(range(0, 10, 2)))
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">range</span><span class="tag">整数序列</span><span class="tag">循环</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/any-all.html" data-search="any() / all() 是否存在真值 / 是否全部为真 内置函数 函数 任意 全部 any all 布尔 短路 对一组条件做“任意一个”或“全部”判断。 any(iterable) · all(iterable) any() 在任意一个元素为真时返回 true；all() 只有所有元素都为真时才返回 true。两者都会短路，找到结果就停止。 它们常和生成器表达式一起使用，避免先构造完整列表。 numbers = [2, 4, 6, 8] print(any(n &gt; 5 for n in numbers)) print(all(n % 2 == 0 for n in numbers)) print(any([0, &quot;&quot;, 3])) print(all([1, &quot;a&quot;, true])) print(any([]), all([]))" data-category="内置函数" data-kind="函数">
+              <div class="card-top">
+                <span class="badge badge--function">函数</span>
+                <span class="card-cat">内置函数</span>
+              </div>
+              <h3>any() / all()</h3>
+              <p class="card-summary">对一组条件做“任意一个”或“全部”判断。</p>
+              <pre class="card-code"><code>numbers = [2, 4, 6, 8]
+print(any(n &gt; 5 for n in numbers))
+print(all(n % 2 == 0 for n in numbers))
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">any</span><span class="tag">all</span><span class="tag">布尔</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/map-filter.html" data-search="map() / filter() 映射与筛选 内置函数 函数 映射 过滤 map filter 映射 筛选 lambda 对每个元素应用函数，或只保留满足条件的元素。 map(function, iterable) · filter(function, iterable) map() 对每个元素调用函数并返回结果；filter() 只保留函数返回真值的元素。两者都返回惰性迭代器。 很多场景下，列表推导式比 map/filter 更易读，尤其是同时需要转换和筛选时。 numbers = [1, 2, 3, 4, 5, 6] squared = list(map(lambda n: n * n, numbers)) evens = list(filter(lambda n: n % 2 == 0, numbers)) print(squared) print(evens) print([n * n for n in numbers if n % 2 == 0])" data-category="内置函数" data-kind="函数">
+              <div class="card-top">
+                <span class="badge badge--function">函数</span>
+                <span class="card-cat">内置函数</span>
+              </div>
+              <h3>map() / filter()</h3>
+              <p class="card-summary">对每个元素应用函数，或只保留满足条件的元素。</p>
+              <pre class="card-code"><code>numbers = [1, 2, 3, 4, 5, 6]
+
+squared = list(map(lambda n: n * n, numbers))
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">map</span><span class="tag">filter</span><span class="tag">映射</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/isinstance.html" data-search="isinstance() 判断对象是否为指定类型 内置函数 函数 type check 类型检查 isinstance 类型判断 继承 type 检查对象是否属于某个类型，或类型元组中的任意一种。 isinstance(obj, type_or_tuple) isinstance() 会考虑继承关系：子类实例对父类也返回 true。第二个参数可以是类型元组，表示“任意一种”。 与 type(obj) is sometype 相比，isinstance() 更支持多态和子类。 print(isinstance(42, int)) print(isinstance(true, int)) print(isinstance(&quot;abc&quot;, (str, bytes))) print(isinstance(3.14, (int, float))) class dog: pass dog = dog() print(isinstance(dog, dog))" data-category="内置函数" data-kind="函数">
+              <div class="card-top">
+                <span class="badge badge--function">函数</span>
+                <span class="card-cat">内置函数</span>
+              </div>
+              <h3>isinstance()</h3>
+              <p class="card-summary">检查对象是否属于某个类型，或类型元组中的任意一种。</p>
+              <pre class="card-code"><code>print(isinstance(42, int))
+print(isinstance(True, int))
+print(isinstance(&#34;abc&#34;, (str, bytes)))
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">isinstance</span><span class="tag">类型判断</span><span class="tag">继承</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/datetime.html" data-search="datetime 日期与时间 from datetime import datetime, timedelta 标准库 示例 date time 时间日期 datetime 日期 时间 strftime timedelta 创建、格式化、解析和计算日期时间。 datetime.now() · strftime() · strptime() · timedelta() datetime 模块提供日期、时间、时间差等类型。datetime 对象同时包含日期和时间，date 只包含日期。 strftime() 把日期格式化成字符串，strptime() 按格式解析字符串，timedelta 用于日期加减。 from datetime import datetime, timedelta now = datetime(2026, 11, 26, 12, 30) print(now) print(now.strftime(&quot;%y-%m-%d %h:%m&quot;)) tomorrow = now + timedelta(days=1) print(tomorrow.date()) parsed = datetime.strptime(&quot;2026-11-26&quot;, &quot;%y-%m-%d&quot;) print(parsed.year, parsed.month, parsed.day)" data-category="标准库" data-kind="示例">
+              <div class="card-top">
+                <span class="badge badge--example">示例</span>
+                <span class="card-cat">标准库</span>
+              </div>
+              <h3>datetime 日期与时间</h3>
+              <p class="card-summary">创建、格式化、解析和计算日期时间。</p>
+              <pre class="card-code"><code>from datetime import datetime, timedelta
+
+now = datetime(2026, 11, 26, 12, 30)
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">datetime</span><span class="tag">日期</span><span class="tag">时间</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/random.html" data-search="random 随机数 import random 标准库 示例 随机 randint 抽样 random 随机数 choice shuffle seed 生成随机数、随机选择和打乱序列。 random.randint(a, b) · random.choice(seq) · random.shuffle(seq) random 模块用于模拟、游戏和抽样。randint(a, b) 包含两端，choice() 随机选一个元素，shuffle() 原地打乱列表。 它使用伪随机算法，seed 相同则序列可复现；不适合生成密码、令牌等安全敏感数据。 import random random.seed(42) print(random.randint(1, 6)) print(random.choice([&quot;rock&quot;, &quot;paper&quot;, &quot;scissors&quot;])) items = [1, 2, 3, 4, 5] random.shuffle(items) print(items)" data-category="标准库" data-kind="示例">
+              <div class="card-top">
+                <span class="badge badge--example">示例</span>
+                <span class="card-cat">标准库</span>
+              </div>
+              <h3>random 随机数</h3>
+              <p class="card-summary">生成随机数、随机选择和打乱序列。</p>
+              <pre class="card-code"><code>import random
+
+random.seed(42)
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">random</span><span class="tag">随机数</span><span class="tag">choice</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+            <a class="entry-card" href="entry/counter.html" data-search="counter 计数 from collections import counter 标准库 示例 计数 词频 collections counter 计数 collections most_common 统计元素出现次数，并快速取出最高频项。 counter(iterable) · counts.most_common(n) counter 是 dict 的子类，把元素映射到出现次数。传入字符串、列表等可迭代对象即可完成计数。 访问不存在的键返回 0，而不是抛出 keyerror；most_common(n) 返回出现次数最多的 n 项。 from collections import counter votes = [&quot;python&quot;, &quot;go&quot;, &quot;python&quot;, &quot;rust&quot;, &quot;python&quot;, &quot;go&quot;] counts = counter(votes) print(counts) print(counts.most_common(2)) print(counts[&quot;python&quot;]) print(counts[&quot;java&quot;])" data-category="标准库" data-kind="示例">
+              <div class="card-top">
+                <span class="badge badge--example">示例</span>
+                <span class="card-cat">标准库</span>
+              </div>
+              <h3>Counter 计数</h3>
+              <p class="card-summary">统计元素出现次数，并快速取出最高频项。</p>
+              <pre class="card-code"><code>from collections import Counter
+
+votes = [&#34;python&#34;, &#34;go&#34;, &#34;python&#34;, &#34;rust&#34;, &#34;python&#34;, &#34;go&#34;]
+...</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  <span class="tag">Counter</span><span class="tag">计数</span><span class="tag">collections</span>
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          
+        </div>
+
+        <p class="browse-note">
+          没找到想要的？试试更短的关键词，或直接搜英文函数名，例如 <code>enumerate</code>。
+        </p>
+      
+    
+        <div class="empty-state" id="static-empty" hidden>
+          <div class="empty-icon" aria-hidden="true">?</div>
+          <h3>没有找到匹配的条目</h3>
+          <p>试试更短的关键词，或者换一个分类。</p>
+          <div class="empty-actions">
+            <a class="button button--dark" href="index.html">查看全部条目</a>
+          </div>
+        </div>
+</section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><span class="footer-brand">PyRef</span> · 为 Python 学习者整理</p>
+      <p>63 条速查 · Python 3.10+ · Flask + Pygments</p>
+    </div>
+  </footer>
+
+  <script src="static/static.js" defer></script>
+</body>
+</html>

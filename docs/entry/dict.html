@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="可搜索的 Python 基础速查：函数、语法、数据结构与常用代码示例。">
+  <title>字典 dict · PyRef</title>
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body data-home="../index.html">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" aria-label="PyRef 首页">
+        <span class="brand-mark" aria-hidden="true">Py</span>
+        <span class="brand-name">
+          PyRef
+          <span class="brand-sub">Python 基础速查</span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="主导航">
+        <a href="../index.html">全部条目</a>
+        <a href="../index.html#browse">分类</a>
+        <a href="../random.html">随便看看</a>
+        <span class="key-hint"><kbd>/</kbd> 搜索</span>
+      </nav>
+    </div>
+  </header>
+
+  
+  <main class="detail-page" id="main">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../index.html">速查</a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html?category=%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84">数据结构</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">字典 dict</span>
+    </nav>
+
+    <article class="detail-card">
+      <header class="detail-head">
+        <div class="detail-badges">
+          <span class="badge badge--structure">结构</span>
+          <span class="level level--basic">
+            基础
+          </span>
+          <span class="detail-cat">数据结构</span>
+        </div>
+        <h1>字典 dict</h1>
+        <p class="detail-subtitle">{&#34;name&#34;: &#34;Ada&#34;, &#34;age&#34;: 36}</p>
+        <p class="detail-summary">键值对集合，通过键快速查找值。</p>
+        <div class="detail-tags">
+          <span class="tag">dict</span><span class="tag">字典</span><span class="tag">键值对</span><span class="tag">映射</span>
+        </div>
+      </header>
+
+      <div class="detail-grid">
+        <div class="detail-main">
+          
+            <section class="section">
+              <h2><span class="section-number">01</span>语法</h2>
+              <div class="syntax-box"><code>data = {&#34;key&#34;: value}</code></div>
+            </section>
+          
+
+          <section class="section">
+            <h2><span class="section-number">02</span>示例代码</h2>
+            <div class="code-block">
+              <div class="code-bar">
+                <span class="code-lang">Python</span>
+                <span class="code-file">dict.py</span>
+                <button class="copy-button" type="button" data-copy>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="8" y="8" width="11" height="11" rx="2"></rect>
+                    <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
+                  </svg>
+                  <span>复制代码</span>
+                </button>
+              </div>
+              <pre class="code-body"><code><span class="n">user</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Ada"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">36</span><span class="p">}</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">user</span><span class="p">[</span><span class="s2">"name"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">user</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"email"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">user</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"email"</span><span class="p">,</span> <span class="s2">"未填写"</span><span class="p">))</span>
+
+<span class="n">user</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"London"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">user</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">"="</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></code></pre>
+            </div>
+
+            
+              <div class="output-block">
+                <div class="output-head">运行输出</div>
+                <pre><code>Ada
+None
+未填写
+{&#39;name&#39;: &#39;Ada&#39;, &#39;age&#39;: 36, &#39;city&#39;: &#39;London&#39;}
+name = Ada
+age = 36
+city = London
+</code></pre>
+              </div>
+            
+          </section>
+
+          <section class="section prose">
+            <h2><span class="section-number">03</span>说明</h2>
+            
+              <p>字典保存键到值的映射，键必须唯一且可哈希，通常使用字符串或数字。Python 3.7+ 会保持键的插入顺序。</p>
+            
+              <p>用 data[key] 读取不存在的键会抛出 KeyError；不确定键是否存在时，使用 get() 并提供默认值。</p>
+            
+
+            
+              <div class="notice">
+                <div class="notice-title">
+                  <span class="notice-icon" aria-hidden="true">!</span>
+                  注意
+                </div>
+                <ul>
+                  
+                    <li>键必须可哈希；列表不能作为键，元组可以（元素也必须可哈希）。</li>
+                  
+                    <li>字典是可变对象，in 判断的是键，不是值。</li>
+                  
+                </ul>
+              </div>
+            
+          </section>
+        </div>
+
+        <aside class="detail-aside">
+          <div class="aside-card">
+            <p class="aside-label">条目信息</p>
+            <dl class="meta-list">
+              <div>
+                <dt>分类</dt>
+                <dd><a href="../index.html?category=%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84">数据结构</a></dd>
+              </div>
+              <div>
+                <dt>类型</dt>
+                <dd>结构</dd>
+              </div>
+              <div>
+                <dt>难度</dt>
+                <dd>基础</dd>
+              </div>
+            </dl>
+          </div>
+
+          
+            <div class="aside-card">
+              <p class="aside-label">相关条目</p>
+              <nav class="related-list" aria-label="相关条目">
+                
+                  <a class="related-link" href="dict-methods.html">
+                    <span class="related-title">字典常用方法</span>
+                    <span class="related-arrow" aria-hidden="true">→</span>
+                  </a>
+                
+                  <a class="related-link" href="dict-comprehension.html">
+                    <span class="related-title">字典推导式</span>
+                    <span class="related-arrow" aria-hidden="true">→</span>
+                  </a>
+                
+                  <a class="related-link" href="set.html">
+                    <span class="related-title">集合 set</span>
+                    <span class="related-arrow" aria-hidden="true">→</span>
+                  </a>
+                
+              </nav>
+            </div>
+          
+
+          <a class="aside-random" href="../random.html">
+            随机看一条
+            <span aria-hidden="true">↗</span>
+          </a>
+        </aside>
+      </div>
+
+      <nav class="pager" aria-label="同分类上下篇">
+        
+          <a class="pager-link" href="tuple.html">
+            <small>← 上一篇</small>
+            <span>元组 tuple</span>
+          </a>
+        
+
+        
+          <a class="pager-link pager-link--next" href="set.html">
+            <small>下一篇 →</small>
+            <span>集合 set</span>
+          </a>
+        
+      </nav>
+    </article>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><span class="footer-brand">PyRef</span> · 为 Python 学习者整理</p>
+      <p>63 条速查 · Python 3.10+ · Flask + Pygments</p>
+    </div>
+  </footer>
+
+  <script src="../static/static.js" defer></script>
+</body>
+</html>

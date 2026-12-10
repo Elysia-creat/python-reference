@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}页面不存在 · PyRef{% endblock %}
+
+{% block content %}
+  <main class="notfound" id="main">
+    <p class="kicker">404 / NOT FOUND</p>
+    <div class="notfound-code" aria-hidden="true">404</div>
+    <h1>这页不在速查里。</h1>
+    <p>可能是链接写错了，或者这个条目已经改名。回到首页重新搜索吧。</p>
+    <div class="notfound-actions">
+      <a class="button button--yellow" href="{{ url_for('index') }}">回到首页</a>
+      <a class="button button--ghost-light" href="{{ url_for('random_entry') }}">随便看看</a>
+    </div>
+  </main>
+{% endblock %}

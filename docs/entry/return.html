@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="可搜索的 Python 基础速查：函数、语法、数据结构与常用代码示例。">
+  <title>返回值 · PyRef</title>
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body data-home="../index.html">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" aria-label="PyRef 首页">
+        <span class="brand-mark" aria-hidden="true">Py</span>
+        <span class="brand-name">
+          PyRef
+          <span class="brand-sub">Python 基础速查</span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="主导航">
+        <a href="../index.html">全部条目</a>
+        <a href="../index.html#browse">分类</a>
+        <a href="../random.html">随便看看</a>
+        <span class="key-hint"><kbd>/</kbd> 搜索</span>
+      </nav>
+    </div>
+  </header>
+
+  
+  <main class="detail-page" id="main">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../index.html">速查</a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html?category=%E5%87%BD%E6%95%B0">函数</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">返回值</span>
+    </nav>
+
+    <article class="detail-card">
+      <header class="detail-head">
+        <div class="detail-badges">
+          <span class="badge badge--syntax">语法</span>
+          <span class="level level--basic">
+            基础
+          </span>
+          <span class="detail-cat">函数</span>
+        </div>
+        <h1>返回值</h1>
+        <p class="detail-subtitle">return value</p>
+        <p class="detail-summary">return 把结果交还给调用者，并立即结束函数。</p>
+        <div class="detail-tags">
+          <span class="tag">return</span><span class="tag">返回值</span><span class="tag">函数</span>
+        </div>
+      </header>
+
+      <div class="detail-grid">
+        <div class="detail-main">
+          
+            <section class="section">
+              <h2><span class="section-number">01</span>语法</h2>
+              <div class="syntax-box"><code>return 值</code></div>
+            </section>
+          
+
+          <section class="section">
+            <h2><span class="section-number">02</span>示例代码</h2>
+            <div class="code-block">
+              <div class="code-bar">
+                <span class="code-lang">Python</span>
+                <span class="code-file">return.py</span>
+                <button class="copy-button" type="button" data-copy>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="8" y="8" width="11" height="11" rx="2"></rect>
+                    <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
+                  </svg>
+                  <span>复制代码</span>
+                </button>
+              </div>
+              <pre class="code-body"><code><span class="k">def</span><span class="w"> </span><span class="nf">divide</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">b</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">a</span> <span class="o">/</span> <span class="n">b</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">divide</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">divide</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"只打印，不返回值"</span><span class="p">)</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">show</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span></code></pre>
+            </div>
+
+            
+              <div class="output-block">
+                <div class="output-head">运行输出</div>
+                <pre><code>5.0
+None
+只打印，不返回值
+None
+</code></pre>
+              </div>
+            
+          </section>
+
+          <section class="section prose">
+            <h2><span class="section-number">03</span>说明</h2>
+            
+              <p>return 后面的表达式会作为函数调用的结果。执行到 return 时函数立即结束，后面的代码不会运行。</p>
+            
+              <p>函数没有显式 return，或只写了 return，返回值都是 None。返回多个值时，实际返回的是一个元组。</p>
+            
+
+            
+              <div class="notice">
+                <div class="notice-title">
+                  <span class="notice-icon" aria-hidden="true">!</span>
+                  注意
+                </div>
+                <ul>
+                  
+                    <li>return 会立刻结束函数，循环中的 return 也会直接跳出函数。</li>
+                  
+                    <li>返回多个值时写 return x, y，调用方可以用 x, y = func() 解包。</li>
+                  
+                </ul>
+              </div>
+            
+          </section>
+        </div>
+
+        <aside class="detail-aside">
+          <div class="aside-card">
+            <p class="aside-label">条目信息</p>
+            <dl class="meta-list">
+              <div>
+                <dt>分类</dt>
+                <dd><a href="../index.html?category=%E5%87%BD%E6%95%B0">函数</a></dd>
+              </div>
+              <div>
+                <dt>类型</dt>
+                <dd>语法</dd>
+              </div>
+              <div>
+                <dt>难度</dt>
+                <dd>基础</dd>
+              </div>
+            </dl>
+          </div>
+
+          
+            <div class="aside-card">
+              <p class="aside-label">相关条目</p>
+              <nav class="related-list" aria-label="相关条目">
+                
+                  <a class="related-link" href="def.html">
+                    <span class="related-title">定义函数</span>
+                    <span class="related-arrow" aria-hidden="true">→</span>
+                  </a>
+                
+                  <a class="related-link" href="none.html">
+                    <span class="related-title">None 与 is</span>
+                    <span class="related-arrow" aria-hidden="true">→</span>
+                  </a>
+                
+                  <a class="related-link" href="tuple.html">
+                    <span class="related-title">元组 tuple</span>
+                    <span class="related-arrow" aria-hidden="true">→</span>
+                  </a>
+                
+              </nav>
+            </div>
+          
+
+          <a class="aside-random" href="../random.html">
+            随机看一条
+            <span aria-hidden="true">↗</span>
+          </a>
+        </aside>
+      </div>
+
+      <nav class="pager" aria-label="同分类上下篇">
+        
+          <a class="pager-link" href="def.html">
+            <small>← 上一篇</small>
+            <span>定义函数</span>
+          </a>
+        
+
+        
+          <a class="pager-link pager-link--next" href="default-args.html">
+            <small>下一篇 →</small>
+            <span>默认参数</span>
+          </a>
+        
+      </nav>
+    </article>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><span class="footer-brand">PyRef</span> · 为 Python 学习者整理</p>
+      <p>63 条速查 · Python 3.10+ · Flask + Pygments</p>
+    </div>
+  </footer>
+
+  <script src="../static/static.js" defer></script>
+</body>
+</html>

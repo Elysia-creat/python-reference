@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}{% if query %}搜索 “{{ query }}” · PyRef{% else %}PyRef · Python 基础速查{% endif %}{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="kicker">PYTHON FIELD GUIDE</p>
+        <h1>写 Python 时，<br><span>随手查一下。</span></h1>
+        <p class="hero-lead">函数怎么用、语法怎么写、数据结构怎么选——搜一下，代码和解释都在这里。</p>
+
+        <form class="search-form" action="{{ url_for('index') }}" method="get" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"></circle>
+            <path d="m16 16 4.2 4.2"></path>
+          </svg>
+          <input
+            id="search-input"
+            name="q"
+            type="search"
+            value="{{ query }}"
+            maxlength="80"
+            placeholder="搜索函数、语法或代码，例如：列表推导式"
+            autocomplete="off"
+            aria-label="搜索 Python 知识"
+          >
+          {% if category != '全部' %}<input type="hidden" name="category" value="{{ category }}">{% endif %}
+          {% if kind != '全部' %}<input type="hidden" name="kind" value="{{ kind }}">{% endif %}
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <button type="submit" class="search-button">搜索</button>
+        </form>
+
+        <nav class="quick-links" aria-label="热门搜索">
+          <span>常搜：</span>
+          <a href="{{ url_for('index', q='列表推导式') }}">列表推导式</a>
+          <a href="{{ url_for('index', q='f-string') }}">f-string</a>
+          <a href="{{ url_for('index', q='字典') }}">字典</a>
+          <a href="{{ url_for('index', q='try except') }}">try except</a>
+          <a href="{{ url_for('index', q='enumerate') }}">enumerate</a>
+          <a href="{{ url_for('index', q='装饰器') }}">装饰器</a>
+        </nav>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="editor-glow"></div>
+        <div class="editor">
+          <div class="editor-bar">
+            <span class="dot dot--red"></span>
+            <span class="dot dot--yellow"></span>
+            <span class="dot dot--green"></span>
+            <span class="editor-file">hello.py</span>
+          </div>
+          <pre class="editor-code"><code><span class="tok-k">def</span> <span class="tok-f">greet</span>(name: <span class="tok-nb">str</span>) -&gt; <span class="tok-nb">str</span>:
+    <span class="tok-k">return</span> <span class="tok-s">f"Hello, {name}!"</span>
+
+<span class="tok-f">print</span>(<span class="tok-f">greet</span>(<span class="tok-s">"Python"</span>))</code></pre>
+        </div>
+        <div class="hero-stat">
+          <strong>{{ total_entries }}</strong>
+          <span>条可搜索速查</span>
+        </div>
+        <div class="hero-tag">9 大分类</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="page" id="main">
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <p class="sidebar-heading">分类浏览</p>
+        <nav class="cat-list" aria-label="按分类浏览">
+          {% for cat in categories %}
+            <a class="cat-link {% if category == cat %}is-active{% endif %}"
+               href="{{ index_url(category=cat) }}">
+              <span>{{ cat }}</span>
+              <span class="cat-count">{{ category_counts[cat] }}</span>
+            </a>
+          {% endfor %}
+        </nav>
+      </div>
+      <div class="sidebar-note">
+        <span class="note-dot" aria-hidden="true"></span>
+        <p><strong>新手建议</strong><br>先搜函数名，再读示例，最后改一改自己运行。</p>
+      </div>
+    </aside>
+
+    <section class="results" id="browse">
+      <div class="results-head">
+        <div>
+          <p class="eyebrow">
+            {% if query %}SEARCH / RESULTS{% elif category != '全部' %}CATEGORY / GUIDE{% else %}BROWSE / ALL ENTRIES{% endif %}
+          </p>
+          <h2>
+            <span id="result-title">{% if query %}“{{ query }}” 的结果{% elif category != '全部' %}{{ category }}{% else %}全部速查{% endif %}</span>
+            <span class="count-pill">{{ result_count }}</span>
+          </h2>
+        </div>
+        <a class="clear-link" id="clear-filters" href="{{ url_for('index') }}"
+           {% if not (query or category != '全部' or kind != '全部') %}hidden{% endif %}>清除筛选</a>
+      </div>
+
+      <div class="kind-row">
+        <div class="kind-chips" role="group" aria-label="按类型筛选">
+          {% for item in kinds %}
+            <a class="kind-chip {% if kind == item %}is-active{% endif %}"
+               href="{{ index_url(kind=item) }}">
+              {{ item }}{% if item != '全部' %}<span>{{ kind_counts[item] }}</span>{% endif %}
+            </a>
+          {% endfor %}
+        </div>
+        <span class="sort-note">{% if query %}按相关度排序{% else %}共 {{ result_count }} 条{% endif %}</span>
+      </div>
+
+      {% if entries %}
+        <div class="card-grid">
+          {% for entry in entries %}
+            <a class="entry-card" href="{{ url_for('entry_detail', entry_id=entry['id']) }}">
+              <div class="card-top">
+                <span class="badge badge--{{ kind_slug(entry['kind']) }}">{{ entry['kind'] }}</span>
+                <span class="card-cat">{{ entry['category'] }}</span>
+              </div>
+              <h3>{{ entry['title']|highlight(query) }}</h3>
+              <p class="card-summary">{{ entry['summary']|highlight(query) }}</p>
+              <pre class="card-code"><code>{{ entry['code']|code_preview }}</code></pre>
+              <div class="card-foot">
+                <div class="card-tags">
+                  {% for tag in entry['tags'][:3] %}<span class="tag">{{ tag }}</span>{% endfor %}
+                </div>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+
+        <p class="browse-note">
+          没找到想要的？试试更短的关键词，或直接搜英文函数名，例如 <code>enumerate</code>。
+        </p>
+      {% else %}
+        <div class="empty-state">
+          <div class="empty-icon" aria-hidden="true">?</div>
+          {% if query %}
+            <h3>没有找到“{{ query }}”</h3>
+            <p>换一个更短的关键词，或者从下面的常用条目开始。</p>
+          {% else %}
+            <h3>这个筛选下还没有条目</h3>
+            <p>清除筛选，看看全部速查内容。</p>
+          {% endif %}
+          <div class="empty-actions">
+            <a class="button button--dark" href="{{ url_for('index') }}">查看全部条目</a>
+            <a class="button button--ghost" href="{{ url_for('random_entry') }}">随便看看</a>
+          </div>
+          <div class="empty-tags">
+            <a href="{{ url_for('index', q='列表') }}">列表</a>
+            <a href="{{ url_for('index', q='函数') }}">函数</a>
+            <a href="{{ url_for('index', q='异常') }}">异常</a>
+            <a href="{{ url_for('index', q='类') }}">类</a>
+          </div>
+        </div>
+      {% endif %}
+    </section>
+  </main>
+{% endblock %}
